@@ -1,5 +1,4 @@
 ---
-import Ridge from '../components/Ridge.astro';
 ---
 
 <html lang="en">
@@ -45,7 +44,7 @@ import Ridge from '../components/Ridge.astro';
           <h1>How are you changed, <br />when land becomes kin?</h1>
           <p>Small-group place-based immersions <span class="hero-place">in Yuksom, Sikkim</span></p>
         </div>
-        <Ridge line="mid" color="#f4efe5" class="hero-ridge" />
+        <div class="torn torn-cream" aria-hidden="true"></div>
         <div class="scroll-cue" aria-hidden="true"><span class="scroll-label">SCROLL</span><span class="scroll-line"><span></span></span></div>
       </section>
 
@@ -53,26 +52,26 @@ import Ridge from '../components/Ridge.astro';
         <h2 id="days-heading" class="reveal">What your days look like</h2>
         <div class="gallery">
           <figure class="frame reveal">
-            <img src="/home-days/family.webp" alt="People sharing a meal around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="print"><img src="/home-days/family.webp" alt="People sharing a meal around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" /></div>
             <figcaption><h3>Live with a local family</h3><p>Share a home in Yuksom, and long conversations in the kitchen.</p></figcaption>
           </figure>
           <figure class="frame reveal">
-            <img src="/home-days/learn.webp" alt="Churning butter by hand in a wooden churn" width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="print"><img src="/home-days/learn.webp" alt="Churning butter by hand in a wooden churn" width="800" height="1000" loading="lazy" decoding="async" /></div>
             <figcaption><h3>Learn by doing</h3><p>Churn butter, make cheese and forage in the forest with village women.</p></figcaption>
           </figure>
           <figure class="frame reveal">
-            <img src="/home-days/trail.webp" alt="Walking a green hillside trail in West Sikkim" width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="print"><img src="/home-days/trail.webp" alt="Walking a green hillside trail in West Sikkim" width="800" height="1000" loading="lazy" decoding="async" /></div>
             <figcaption><h3>Walk a quiet trail</h3><p>Camp in the mountains, far from the tourist circuit.</p></figcaption>
           </figure>
           <figure class="frame reveal">
-            <img src="/home-days/spirit.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="print"><img src="/home-days/spirit.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="800" height="1000" loading="lazy" decoding="async" /></div>
             <figcaption><h3>Listen to the land</h3><p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p></figcaption>
           </figure>
         </div>
         <div class="days-sunset" aria-hidden="true">
-          <Ridge line="snow" color="#d3a196" class="ridge-back" />
-          <Ridge line="mid" color="#8f86a0" class="ridge-middle" />
-          <Ridge line="near" color="#f4efe5" class="ridge-front" />
+          <img class="deco sun" src="/paper/scrap-ochre.webp" alt="" width="760" height="620" loading="lazy" decoding="async" />
+          <img class="peaks" src="/paper/peaks.webp" alt="" width="1600" height="565" loading="lazy" decoding="async" />
+          <div class="torn torn-cream-2" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -124,7 +123,10 @@ import Ridge from '../components/Ridge.astro';
             </article>
           </div>
         </div>
-        <Ridge line="near" color="#18301f" />
+        <img class="deco j-sky" src="/paper/scrap-sky.webp" alt="" width="760" height="760" loading="lazy" decoding="async" />
+        <img class="deco j-fern" src="/paper/fern-line.svg" alt="" width="560" height="620" loading="lazy" decoding="async" />
+        <img class="deco j-sprig" src="/paper/sprig.svg" alt="" width="420" height="520" loading="lazy" decoding="async" />
+        <div class="torn torn-green" aria-hidden="true"></div>
       </section>
 
       <section class="for-you" aria-labelledby="for-you-heading">
@@ -138,10 +140,14 @@ import Ridge from '../components/Ridge.astro';
             <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-fern.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
           </div>
         </div>
-        <Ridge line="snow" color="#f4efe5" />
+        <img class="deco f-moss" src="/paper/scrap-moss.webp" alt="" width="820" height="680" loading="lazy" decoding="async" />
+        <img class="deco f-terra" src="/paper/scrap-terracotta.webp" alt="" width="820" height="640" loading="lazy" decoding="async" />
+        <div class="torn torn-cream" aria-hidden="true"></div>
       </section>
 
       <section class="people" aria-labelledby="people-heading">
+        <img class="deco p-sky" src="/paper/scrap-sky.webp" alt="" width="760" height="760" loading="lazy" decoding="async" />
+        <img class="deco p-fern" src="/paper/fern-line.svg" alt="" width="560" height="620" loading="lazy" decoding="async" />
         <div class="people-inner">
           <div class="welcome">
             <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
@@ -149,7 +155,7 @@ import Ridge from '../components/Ridge.astro';
           </div>
           <div class="conversation">
             <article class="voice voice--zihui">
-              <div class="voice-photo"><img src="/zi-hui.JPG" alt="Zi Hui walking through a village in Sikkim" loading="lazy" decoding="async" /></div>
+              <div class="voice-photo print"><img src="/zi-hui.JPG" alt="Zi Hui walking through a village in Sikkim" loading="lazy" decoding="async" /></div>
               <div class="voice-copy reveal">
                 <blockquote>“A tree helped me forgive myself.”</blockquote>
                 <p class="person-name">Zi Hui, Co-founder</p>
@@ -157,7 +163,7 @@ import Ridge from '../components/Ridge.astro';
               </div>
             </article>
             <article class="voice voice--elan">
-              <div class="voice-photo"><img src="/elan-portrait.jpg" alt="Elan hugging an elder beside a sunlit window" loading="lazy" decoding="async" /></div>
+              <div class="voice-photo print"><img src="/elan-portrait.jpg" alt="Elan hugging an elder beside a sunlit window" loading="lazy" decoding="async" /></div>
               <div class="voice-copy reveal">
                 <blockquote>“What brings you peace?”</blockquote>
                 <p class="person-name">Elan, Co-founder</p>
@@ -341,9 +347,8 @@ import Ridge from '../components/Ridge.astro';
   /* Days: one day in Yuksom, from pale morning to firelight */
   main>.days,main>.people { animation:none!important; }
 
-  .hero :global(.hero-ridge) { z-index:2; height:clamp(2.5rem,6.5vw,6rem); }
   .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
-  .home-journeys,.for-you { position:relative; }
+  .home-journeys,.for-you { position:relative; overflow:clip; }
   .home-journeys { padding-top:clamp(2rem,4vw,3.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
   .home-journeys .journey-tile-image { aspect-ratio:4/3; }
   .for-you { padding-top:clamp(3rem,5vw,4.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
@@ -377,10 +382,6 @@ import Ridge from '../components/Ridge.astro';
   .frame img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
   .frame h3 { margin:1.15rem 0 .5rem; font-size:clamp(1.3rem,1.75vw,1.65rem)!important; line-height:1.12; }
   .frame p { margin:0; font-size:1rem; line-height:1.6; }
-  .days-sunset { position:relative; height:clamp(8.5rem,17vw,16rem); }
-  .days-sunset :global(.ridge-back) { height:84%; }
-  .days-sunset :global(.ridge-middle) { height:62%; }
-  .days-sunset :global(.ridge-front) { height:36%; }
 
   .people-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(2rem,4.5vw,4.5rem); padding-bottom:clamp(3.5rem,6vw,5.5rem); }
   .greetings { display:flex; flex-direction:column; margin:0; font-size:clamp(3rem,5.6vw,5.4rem)!important; font-weight:400; line-height:1; letter-spacing:-.03em; }
@@ -391,12 +392,42 @@ import Ridge from '../components/Ridge.astro';
   .voice blockquote { margin:1.35rem 0 1rem; font-size:clamp(1.6rem,2.5vw,2.4rem)!important; line-height:1.1; letter-spacing:-.01em; text-wrap:balance; }
   .voice .person-name { margin:0 0 .5rem; font-size:1.1rem!important; }
 
+  /* Collage: torn paper, pressed leaves and a mountain cut from a photograph */
+  .torn { position:absolute; z-index:3; left:50%; bottom:-1px; width:max(100%,56rem); max-width:none; height:clamp(4rem,8.6vw,9rem); transform:translateX(-50%); pointer-events:none; background:var(--tear) 0 0/100% 100% no-repeat; }
+  .torn::after { content:""; position:absolute; inset:0; background:url('/paper/grain.png'); -webkit-mask:var(--tear) 0 0/100% 100% no-repeat; mask:var(--tear) 0 0/100% 100% no-repeat; }
+  .torn-cream { --tear:url('/paper/torn-cream.svg'); }
+  .torn-cream-2 { --tear:url('/paper/torn-cream-2.svg'); }
+  .torn-green { --tear:url('/paper/torn-green.svg'); }
+  .deco { position:absolute; max-width:none; height:auto; pointer-events:none; }
+  .days,.home-journeys,.people,.for-you { background-color:#f4efe5; }
+  .days { background-image:url('/paper/grain.png'),linear-gradient(180deg,#f4efe5 0%,#f8ecd2 32%,#f6dfb8 58%,#f1c39b 80%,#e9ad92 100%); }
+  .home-journeys,.people { background-image:url('/paper/grain.png'); }
+  .for-you { background-color:#18301f; background-image:url('/paper/grain.png'); }
+  .days-sunset { position:relative; height:max(17.5rem,34vw); }
+  .peaks { position:absolute; z-index:2; left:50%; bottom:min(-6vw,-1.5rem); width:max(100%,46rem); max-width:none; height:auto; transform:translateX(-50%); }
+  .sun { z-index:1; left:33.5%; top:17%; width:max(7rem,15vw); }
+  .print { background:#fffdf8; padding:clamp(.45rem,.75vw,.7rem); -webkit-mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; }
+  .home-journeys .journey-tile-image { border:0; border-radius:0; box-shadow:none; -webkit-mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; }
+  .home-journeys-inner,.for-you-inner,.people-inner { position:relative; z-index:2; }
+  .j-sky { z-index:0; right:-7%; bottom:12%; width:clamp(17rem,33vw,34rem); }
+  .j-fern { z-index:1; right:23%; bottom:9%; width:clamp(12rem,23vw,24rem); opacity:.55; }
+  .j-sprig { z-index:2; right:7%; bottom:clamp(2rem,4vw,4rem); width:clamp(9rem,17vw,18rem); }
+  .f-moss { z-index:0; left:-11%; top:24%; width:18%; }
+  .f-terra { z-index:1; right:-11%; bottom:-9%; width:clamp(14rem,27vw,29rem); }
+  .p-sky { z-index:0; right:-9%; top:4%; width:clamp(15rem,30vw,32rem); }
+  .p-fern { z-index:0; left:14%; bottom:9%; width:clamp(12rem,24vw,25rem); opacity:.28; }
+  .people { overflow-x:clip; }
+  .hero .scroll-cue { bottom:clamp(4.5rem,9vw,9rem); }
   @media (max-width:760px) {
     .days h2 { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; }
     .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.25rem 1.1rem; }
     .frame:nth-child(even),.voice--elan { margin-top:0; }
     .frame h3 { font-size:1.35rem!important; }
     .people-inner { grid-template-columns:1fr; gap:2.25rem; }
+    .j-sky,.j-fern { display:none; } .j-sprig { right:-3%; width:8.5rem; bottom:2.5rem; }
+    .sun { left:calc(50% - 7.65rem); }
+    .f-moss,.p-sky { display:none; } .f-terra { right:-26%; bottom:-3%; width:13rem; }
+    .p-fern { display:none; }
     .welcome { display:flex; align-items:center; justify-content:space-between; } .greetings { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; } .badge { width:min(38%,10rem); margin:0; }
     .conversation { gap:1.1rem; }
     .voice blockquote { font-size:clamp(1.35rem,6vw,1.7rem)!important; }
