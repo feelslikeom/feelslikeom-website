@@ -52,7 +52,7 @@
           <h2 id="days-heading" class="reveal">What your days look like</h2>
           <div class="days-cards">
             <article class="day-card reveal">
-              <div class="day-card-image"><img src="/home-days/family.webp" alt="Guests and hosts sharing breakfast around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" /></div>
+              <div class="day-card-image"><img src="/home-days/family.webp" alt="People sharing a meal around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" /></div>
               <h3>Live with a local family</h3>
               <p>Share a home in Yuksom, and long conversations in the kitchen.</p>
             </article>
@@ -259,7 +259,7 @@
   .story-link:hover span { transform:translateX(5px); }
   .days { background:#f4efe5; padding:clamp(4.5rem,9vw,7.5rem) 4% clamp(3.5rem,6vw,5rem); }
   .days-inner,.home-journeys-inner { width:min(1280px,100%); margin:0 auto; }
-  .days h2,.home-journeys h2 { margin:0 0 clamp(2.75rem,4.5vw,4rem); text-align:center; font-weight:400; line-height:1.08; }
+  .days h2,.home-journeys h2 { margin:0 0 clamp(2.75rem,4.5vw,4rem); text-align:center; font-weight:400; line-height:1.08; text-wrap:balance; }
   .days-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.25rem,2.2vw,2rem); }
   .day-card { min-width:0; }
   .day-card-image { overflow:hidden; aspect-ratio:4/5; border-radius:1.15rem; background:#d8d1c3; }
@@ -316,7 +316,7 @@
   @keyframes heroReveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
   @keyframes heroZoom { from { transform:scale(1.02); } to { transform:scale(1.075); } }
   @keyframes scrollPulse { 0% { transform:translateY(-22px); opacity:0; } 25%,75% { opacity:1; } 100% { transform:translateY(58px); opacity:0; } }
-  @media (max-width:1000px) { .days-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:1000px) { .days-cards { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.75rem; } }
   @media (max-width:760px) {
     .site-header { align-items:center; padding:1.15rem 1.25rem; min-height:72px; }
     .main-nav { position:fixed; top:1rem; right:1rem; width:48px; height:48px; z-index:100; display:block; overflow:visible; font-size:.72rem; }
@@ -347,6 +347,7 @@
     .home-journeys { padding:1rem 1.25rem 5.5rem; }
     .for-you { padding:4.5rem 1.25rem 5rem; }
     .for-you-grid { grid-template-columns:1fr; gap:2.25rem; }
+    .for-you .for-you-inner h2 { margin-bottom:0; }
     .days h2,.home-journeys h2,.for-you h2,.reflections h2 { font-size:clamp(2.2rem,10vw,3.4rem); margin-bottom:2.5rem; }
     .home-journeys-grid { grid-template-columns:1fr; gap:3.75rem; }
     .journey-tile-image { border-radius:1.15rem; }
