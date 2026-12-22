@@ -6,38 +6,8 @@
   const isFlagship = window.location.pathname.includes('/journeys/the-flagship');
   const isToBeFree = window.location.pathname.includes('/journeys/how-to-embrace-suffering') || window.location.pathname.includes('/journeys/to-be-free');
 
-  const setFlagshipDetailsLabel = () => {
-    if (!isFlagship) return;
-    sectionNav.querySelectorAll('a').forEach((link) => {
-      const href = link.getAttribute('href');
-      const label = link.querySelector('.section-nav-label');
-      if (href === '#reflections' || href === '#details' || label?.textContent.trim().toLowerCase() === 'reflections') {
-        link.setAttribute('href', '#details');
-        if (label) label.textContent = 'Details';
-      }
-    });
-  };
-
   if (isFlagship) {
     document.body.classList.add('flagship-page');
-
-    const flagshipLabels = {
-      '#intentions': 'Intentions',
-      '#itinerary': 'Itinerary',
-      '#accommodation': 'Stay',
-      '#food': 'Food',
-      '#trek': 'Trek',
-      '#details': 'Details',
-      '#faq': 'FAQ',
-    };
-
-    sectionNav.querySelectorAll('a').forEach((link) => {
-      const label = link.querySelector('.section-nav-label');
-      const href = link.getAttribute('href');
-      if (label && href && flagshipLabels[href]) label.textContent = flagshipLabels[href];
-    });
-
-    setFlagshipDetailsLabel();
 
     const accommodationSection = document.querySelector('.accommodation-section');
     const accommodationGallerySection = document.querySelector('.accommodation-gallery-section');

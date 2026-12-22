@@ -106,23 +106,6 @@
   box-shadow:none!important;
 }
 
-/* The Flagship labels stay short while linking to the requested page sections. */
-.section-nav[aria-label="The Flagship page sections"] .section-nav-label {
-  font-size:0!important;
-}
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(1) .section-nav-label::after { content:"Intentions"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(2) .section-nav-label::after { content:"Itinerary"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(3) .section-nav-label::after { content:"Stay"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(4) .section-nav-label::after { content:"Food"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(5) .section-nav-label::after { content:"Trek"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(6) .section-nav-label::after { content:"Reflections"; }
-.section-nav[aria-label="The Flagship page sections"] a:nth-child(7) .section-nav-label::after { content:"FAQ"; }
-.section-nav[aria-label="The Flagship page sections"] .section-nav-label::after {
-  font-family:var(--font-body)!important;
-  font-size:.78rem!important;
-  line-height:1.2!important;
-}
-
 @media (hover:hover) and (pointer:fine) {
   .section-nav:hover .section-nav-dot,
   .section-nav:focus-within .section-nav-dot { transform:scale(1.08); }

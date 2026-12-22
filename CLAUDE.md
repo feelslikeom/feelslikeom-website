@@ -24,9 +24,10 @@ There is no test suite. After a change, run the build and look at the affected p
 
 If editing a page has no visible effect, search `website/public/` for the text.
 
-- `public/type-system.css` holds some Flagship copy in `content:` rules, including the day-by-day itinerary. It also sets the shared fonts and sizes, mostly with `!important`.
+- `public/type-system.css` sets the shared fonts and sizes, mostly with `!important`.
 - `public/mobile-nav.js` runs on desktop too. It loads most of the other stylesheets, and it adds, renames and removes some page content and navigation links.
-- `public/journey-navigation.js` renames section labels on the Flagship page.
+
+The Flagship page is the exception: its itinerary, pricing and deposit terms, and section labels are all in `src/pages/journeys/the-flagship.astro`. Edit them there. Its navigation menu is still adjusted by `mobile-nav.js`.
 
 ## Adding, renaming or removing a page
 
