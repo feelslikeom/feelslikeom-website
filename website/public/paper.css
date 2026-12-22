@@ -9,14 +9,15 @@
   background:url('/paper/grain.png'),var(--tear) 0 0/100% 100% no-repeat;
   -webkit-mask:var(--tear) 0 0/100% 100% no-repeat; mask:var(--tear) 0 0/100% 100% no-repeat;
 }
-.tear::before { bottom:-1px; transform:translateX(-50%); }
+.tear::before { bottom:-3px; transform:translateX(-50%); }
 .tear-green { --tear:url('/paper/torn-green.svg'); }
 .tear-sand { --tear:url('/paper/torn-sand.svg'); }
 .tear-alt { --tear:url('/paper/torn-cream-2.svg'); }
+/* Each tear overlaps its own colour by 3px, so its soft outer edge never shows as a hairline. */
 /* Hanging tears belong to the section above and fall over the photo below. */
-.tear-hang::before { top:-1px; bottom:auto; transform:translateX(-50%) scale(-1,-1); }
+.tear-hang::before { top:-3px; bottom:auto; transform:translateX(-50%) scale(-1,-1); }
 .site-community-footer { --tear:url('/paper/torn-cream.svg'); }
-.site-community-footer::before { z-index:1; top:-1px; transform:translateX(-50%) scale(-1,-1); pointer-events:none; }
+.site-community-footer::before { z-index:1; top:-3px; transform:translateX(-50%) scale(-1,-1); pointer-events:none; }
 .paper-ends-sand .site-community-footer { --tear:url('/paper/torn-sand.svg'); }
 .paper-ends-green .site-community-footer { --tear:url('/paper/torn-green.svg'); }
 .paper-page .hero:has(.hero-image) .hero-copy { padding-bottom:clamp(6.5rem,11vw,11rem); }
