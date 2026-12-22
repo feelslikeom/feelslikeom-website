@@ -1,4 +1,5 @@
 ---
+import Ridge from '../components/Ridge.astro';
 ---
 
 <html lang="en">
@@ -42,59 +43,42 @@
         <div class="overlay"></div>
         <div class="hero-content hero-reveal">
           <h1>How are you changed, <br />when land becomes kin?</h1>
-          <p>Small-group field immersions <span class="hero-place">in Yuksom, Sikkim</span></p>
+          <p>Small-group place-based immersions <span class="hero-place">in Yuksom, Sikkim</span></p>
         </div>
+        <Ridge line="mid" color="#f4efe5" class="hero-ridge" />
         <div class="scroll-cue" aria-hidden="true"><span class="scroll-label">SCROLL</span><span class="scroll-line"><span></span></span></div>
       </section>
 
-      <section class="people" aria-labelledby="people-heading">
-        <div class="people-inner">
-          <h2 id="people-heading" class="reveal">Sewaro. Khamree. Hello.</h2>
-          <div class="founders-grid">
-            <article class="founder-card reveal">
-              <div class="portrait-wrap"><img src="/zi-hui.JPG" alt="Zi Hui walking through a village in Sikkim" /></div>
-              <div class="founder-copy">
-                <p class="person-name">Zi Hui, Co-founder</p>
-                <blockquote>“A tree helped me forgive myself.”</blockquote>
-                <a class="story-link" href="/about/our-stories#zi-hui">Read Zi Hui’s story <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-
-            <article class="founder-card founder-card--placeholder reveal">
-              <div class="portrait-wrap portrait-wrap--placeholder" aria-label="Elan in Sikkim"></div>
-              <div class="founder-copy">
-                <p class="person-name">Elan, Co-founder</p>
-                <blockquote>“What brings you peace?”</blockquote>
-                <a class="story-link" href="/about/our-stories#elan">Read Elan’s story <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          </div>
+      <section class="days" aria-labelledby="days-heading">
+        <h2 id="days-heading" class="reveal">What your days look like</h2>
+        <div class="gallery">
+          <figure class="frame reveal">
+            <img src="/home-days/family.webp" alt="People sharing a meal around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Live with a local family</h3><p>Share a home in Yuksom, and long conversations in the kitchen.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/learn.webp" alt="Churning butter by hand in a wooden churn" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Learn by doing</h3><p>Churn butter, make cheese and forage in the forest with village women.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/trail.webp" alt="Walking a green hillside trail in West Sikkim" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Walk a quiet trail</h3><p>Camp in the mountains, far from the tourist circuit.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/spirit.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Listen to the land</h3><p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p></figcaption>
+          </figure>
+        </div>
+        <div class="days-sunset" aria-hidden="true">
+          <Ridge line="snow" color="#d3a196" class="ridge-back" />
+          <Ridge line="mid" color="#8f86a0" class="ridge-middle" />
+          <Ridge line="near" color="#f4efe5" class="ridge-front" />
         </div>
       </section>
 
-      <section class="ways" aria-labelledby="ways-heading">
-        <div class="ways-inner">
-          <h2 id="ways-heading" class="reveal">Inviting you to experience <span class="ways-nowrap">three ways of living and being</span></h2>
-          <div class="ways-grid">
-            <article class="way reveal"><h3>Nature-centric way of life</h3><p>Here, people believe that all environmentally-born beings have spirits. They don’t ask “How can I benefit from nature?”, they ask “How can the nature and I take care of each other?”</p></article>
-            <article class="way reveal"><h3>Everything is connected</h3><p>Life here is built on relationships. Relationships with family, neighbours, with rivers, forests, mountains. The whole is greater than the sum of the parts, 1+1=3.</p></article>
-            <article class="way reveal"><h3>Finding meaning</h3><p>Intentionally slow down to silence the noise within and around us, so that what really matters to you can be heard.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="looks-like" aria-labelledby="looks-like-heading">
-        <div class="looks-like-inner">
-          <h2 id="looks-like-heading" class="reveal">What this looks like</h2>
-          <div class="looks-like-grid">
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 32 12l22 18v24H10Z"/><path d="M24 54V37h16v17M17 27v-9h8v3"/></svg><p>Stay with<br />local families</p></article>
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34c0 12 8 20 20 20s20-8 20-20Z"/><path d="M32 34V13M32 20c-7 0-11-5-12-10 7 0 11 4 12 10ZM32 25c7 0 11-5 12-10-7 0-11 4-12 10Z"/></svg><p>Eat what’s<br />grown here</p></article>
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="17" r="6"/><circle cx="16" cy="26" r="5"/><circle cx="48" cy="26" r="5"/><path d="M22 48c2-9 7-14 10-14s8 5 10 14M7 47c1-8 5-12 9-12 3 0 6 2 8 6M57 47c-1-8-5-12-9-12-3 0-6 2-8 6"/></svg><p>Gather and<br />share stories</p></article>
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 17c8 4 15 4 23 0 8 4 15 4 23 0v30c-8 4-15 4-23 0-8 4-15 4-23 0Z"/><path d="M32 17v30M17 25h8M39 25h8M17 33h8M39 33h8"/></svg><p>Learn ancient<br />wisdom</p></article>
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 53c9-13 14-16 20-18 8-3 10-8 24-24"/><path d="M13 38h12l-6-10ZM42 24h12l-6-10Z"/></svg><p>Walk slowly</p></article>
-            <article class="look-item reveal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 15c8-3 15-2 22 3v34c-7-5-14-6-22-3ZM54 15c-8-3-15-2-22 3v34c7 5 14 6 22 3Z"/><path d="m45 12 7-7 5 5-7 7-8 3Z"/></svg><p>Make time for<br />reflection</p></article>
-          </div>
-
+      <section class="home-journeys" aria-labelledby="home-journeys-heading">
+        <div class="home-journeys-inner">
+          <h2 id="home-journeys-heading" class="reveal">Our journeys</h2>
           <div class="home-journeys-grid">
             <article class="journey-tile reveal flagship-home-tile">
               <div class="journey-tile-image flagship-carousel" aria-label="The Flagship photo preview">
@@ -140,6 +124,49 @@
             </article>
           </div>
         </div>
+        <Ridge line="near" color="#18301f" />
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you-heading">
+        <div class="for-you-inner">
+          <h2 id="for-you-heading" class="reveal">Is this for you?</h2>
+          <p class="for-you-lead reveal">It may be, if…</p>
+          <div class="for-you-grid">
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-butterfly.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to learn, not only to experience</h3><p>You’re looking for a purpose beyond the trip itself: to understand another way of living, and perhaps your own.</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-insects.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to take part</h3><p>You’d rather walk, forage or weave alongside people than watch. Life here is built on relationships, with family and neighbours, and with rivers, forests and mountains.</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-bamboo.svg" alt="" width="192" height="64" loading="lazy" /><h3>You see local people as teachers</h3><p>They are more than hosts or guides. They believe that all beings in nature have spirits, and they ask, “How can nature and I take care of each other?”</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-fern.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
+          </div>
+        </div>
+        <Ridge line="snow" color="#f4efe5" />
+      </section>
+
+      <section class="people" aria-labelledby="people-heading">
+        <div class="people-inner">
+          <div class="welcome">
+            <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
+            <img class="badge reveal" src="/patterns/silam-sakma.svg" alt="Silam Sakma, the diamond-shaped emblem of the Limboo community" width="980" height="980" loading="lazy" />
+          </div>
+          <div class="conversation">
+            <article class="voice voice--zihui">
+              <div class="voice-photo"><img src="/zi-hui.JPG" alt="Zi Hui walking through a village in Sikkim" loading="lazy" decoding="async" /></div>
+              <div class="voice-copy reveal">
+                <blockquote>“A tree helped me forgive myself.”</blockquote>
+                <p class="person-name">Zi Hui, Co-founder</p>
+                <a class="story-link" href="/about/our-stories#zi-hui">Read Zi Hui’s story <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="voice voice--elan">
+              <div class="voice-photo"><img src="/elan-portrait.jpg" alt="Elan hugging an elder beside a sunlit window" loading="lazy" decoding="async" /></div>
+              <div class="voice-copy reveal">
+                <blockquote>“What brings you peace?”</blockquote>
+                <p class="person-name">Elan, Co-founder</p>
+                <a class="story-link" href="/about/our-stories#elan">Read Elan’s story <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="cloth-end" aria-hidden="true"></div>
       </section>
 
       <section class="reflections" aria-labelledby="reflections-heading">
@@ -209,48 +236,33 @@
   .overlay { position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse at center,rgba(8,20,12,.5),rgba(8,20,12,.36) 45%,rgba(8,20,12,.16) 100%); pointer-events:none; }
   .hero-content { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 4%; text-align:center; }
   .hero-reveal { animation:heroReveal 1.1s cubic-bezier(.22,.61,.36,1) 120ms both; }
-  .hero h1 { margin:0 0 1rem; font-size:clamp(3rem,6vw,6.5rem); line-height:.95; white-space:nowrap; }
+  /* Smaller than the shared --type-display size, so it needs !important to win over type-system.css. */
+  .hero .hero-content h1 { margin:0 0 1.25rem; font-size:clamp(2.5rem,4vw,4rem)!important; line-height:1.14; letter-spacing:-.01em; white-space:nowrap; }
+  .hero .hero-content p { font-size:clamp(1.05rem,1.45vw,1.4rem)!important; }
   .hero-place { white-space:nowrap; }
   .hero p { margin:0; font-size:clamp(1.05rem,2vw,1.4rem); line-height:1.55; }
   .scroll-cue { position:absolute; left:50%; bottom:1.25rem; z-index:3; display:flex; flex-direction:column; align-items:center; gap:.55rem; transform:translateX(-50%); color:white; }
   .scroll-label { font-size:.62rem; letter-spacing:.18em; opacity:.9; }
   .scroll-line { display:block; width:2px; height:54px; background:rgba(255,255,255,.34); overflow:hidden; }
   .scroll-line>span { display:block; width:100%; height:20px; background:rgba(255,255,255,.98); animation:scrollPulse 2s ease-in-out infinite; }
-  .people { background:#f4efe5; padding:clamp(4.5rem,9vw,8rem) 4% clamp(5rem,10vw,9rem); }
-  .people-inner,.ways-inner,.reflections-inner { width:min(1280px,100%); margin:0 auto; }
-  .people h2 { margin:0 auto clamp(3.5rem,6vw,5.5rem); text-align:center; font-size:clamp(2.4rem,4.4vw,4.5rem); font-weight:400; line-height:1.04; }
-  .founders-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,5vw,5rem); align-items:start; }
-  .founder-card { min-width:0; }
-  .portrait-wrap { overflow:hidden; border-radius:.25rem; background:#d8d1c3; aspect-ratio:4/5; }
-  .portrait-wrap img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 42%; transition:transform 900ms cubic-bezier(.22,.61,.36,1); }
-  .founder-card:hover .portrait-wrap img { transform:scale(1.025); }
-  .portrait-wrap--placeholder { position:relative; background:none; border:0; }
-  .portrait-wrap--placeholder::before { content:""; position:absolute; inset:0; background:url('/elan-portrait.jpg') center/cover no-repeat; transition:transform 900ms cubic-bezier(.22,.61,.36,1); }
-  .founder-card:hover .portrait-wrap--placeholder::before { transform:scale(1.025); }
-  .founder-copy { padding-top:1.5rem; }
+  .people-inner,.reflections-inner { width:min(1280px,100%); margin:0 auto; }
   .person-name { margin:0 0 .8rem; font-size:clamp(2.2rem,3.6vw,3.8rem); line-height:1; }
   blockquote { margin:0 0 1.5rem; font-size:clamp(1.35rem,2.1vw,2rem); line-height:1.25; }
-  .founder-copy blockquote { font-size:var(--type-subheading)!important; }
   .story-link { display:inline-flex; gap:.65rem; align-items:center; color:inherit; text-underline-offset:.35rem; font-size:.92rem; }
   .story-link span { font-size:1.45rem; transition:transform 220ms ease; text-decoration:none; }
   .story-link:hover span { transform:translateX(5px); }
-  .ways { background:#18301f; color:#f4efe5; padding:clamp(5rem,10vw,9rem) 4%; }
-  .ways h2 { margin:0 auto clamp(3.5rem,6vw,5rem); text-align:center; font-size:clamp(2.4rem,4.2vw,4.5rem); font-weight:400; line-height:1.04; }
-  .ways-nowrap { white-space:nowrap; }
-  .ways-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid rgba(244,239,229,.25); border-bottom:1px solid rgba(244,239,229,.25); }
-  .way { padding:clamp(2rem,4vw,3.5rem); } .way+.way { border-left:1px solid rgba(244,239,229,.25); }
-  .way-number { margin:0 0 2rem; font-size:.75rem; letter-spacing:.14em; opacity:.65; }
-  .way h3 { margin:0 0 1.25rem; font-size:clamp(1.7rem,2.5vw,2.6rem); line-height:1.1; font-weight:400; }
-  .way>p:last-child { margin:0; font-size:clamp(1rem,1.25vw,1.12rem); line-height:1.7; }
-  .looks-like { background:#f4efe5; padding:clamp(4.5rem,9vw,7.5rem) 4% clamp(6rem,11vw,10rem); }
-  .looks-like-inner { width:min(1380px,100%); margin:0 auto; }
-  .looks-like h2 { margin:0 0 clamp(3rem,5vw,4.5rem); text-align:center; font-size:clamp(2.5rem,4vw,4rem); font-weight:400; }
-  .looks-like-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-top:1px solid rgba(24,48,31,.18); border-bottom:1px solid rgba(24,48,31,.18); }
-  .look-item { min-width:0; padding:clamp(1.75rem,3vw,2.75rem) clamp(.75rem,1.6vw,1.5rem); text-align:center; }
-  .look-item+.look-item { border-left:1px solid rgba(24,48,31,.18); }
-  .look-item svg { width:clamp(3rem,5vw,4.5rem); height:clamp(3rem,5vw,4.5rem); margin-bottom:1.25rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .look-item p { margin:0; font-family:Georgia,serif; font-size:clamp(1rem,1.35vw,1.3rem); line-height:1.25; }
-  .home-journeys-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(4rem,7vw,7rem) clamp(2rem,5vw,4rem); width:min(1180px,100%); margin:clamp(5rem,9vw,8rem) auto 0; }
+  .home-journeys-inner { width:min(1280px,100%); margin:0 auto; }
+  .home-journeys h2 { margin:0 0 clamp(2.75rem,4.5vw,4rem); text-align:center; font-weight:400; line-height:1.08; text-wrap:balance; }
+  .home-journeys { background:#f4efe5; padding:clamp(3.5rem,6vw,5rem) 4% clamp(6rem,11vw,10rem); }
+  .for-you { background:#18301f; color:#f4efe5; padding:clamp(5rem,10vw,8.5rem) 4%; }
+  .for-you-inner { width:min(1080px,100%); margin:0 auto; }
+  .for-you h2 { margin:0; text-align:center; font-weight:400; line-height:1.08; }
+  .for-you-lead { margin:1rem 0 clamp(2.75rem,5vw,4.25rem); text-align:center; font-family:var(--font-display)!important; font-size:clamp(1.15rem,1.6vw,1.4rem)!important; font-style:italic; opacity:.82; }
+  .for-you-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2.5rem,4.5vw,4rem) clamp(2.5rem,6vw,5.5rem); }
+  .for-you-item { padding-top:1.5rem; border-top:1px solid rgba(244,239,229,.28); }
+  .for-you-item h3 { margin:0 0 .85rem; font-size:clamp(1.4rem,2vw,1.85rem)!important; line-height:1.18; }
+  .for-you-item p { margin:0; line-height:1.7; }
+  .home-journeys-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(4rem,7vw,7rem) clamp(2rem,5vw,4rem); width:min(1180px,100%); margin:0 auto; }
   .journey-tile { min-width:0; }
   .journey-tile-image { position:relative; display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:1.35rem; color:rgba(24,48,31,.5); text-decoration:none; background:linear-gradient(145deg,rgba(24,48,31,.13),rgba(24,48,31,.035)); border:1px solid rgba(24,48,31,.1); }
   .journey-tile-image>img { width:100%; height:100%; display:block; object-fit:cover; transition:transform 900ms cubic-bezier(.22,.61,.36,1); }
@@ -290,7 +302,6 @@
   @keyframes heroReveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
   @keyframes heroZoom { from { transform:scale(1.02); } to { transform:scale(1.075); } }
   @keyframes scrollPulse { 0% { transform:translateY(-22px); opacity:0; } 25%,75% { opacity:1; } 100% { transform:translateY(58px); opacity:0; } }
-  @media (max-width:900px) { .looks-like-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .look-item:nth-child(4) { border-left:0; border-top:1px solid rgba(24,48,31,.18); } .look-item:nth-child(5),.look-item:nth-child(6) { border-top:1px solid rgba(24,48,31,.18); } }
   @media (max-width:760px) {
     .site-header { align-items:center; padding:1.15rem 1.25rem; min-height:72px; }
     .main-nav { position:fixed; top:1rem; right:1rem; width:48px; height:48px; z-index:100; display:block; overflow:visible; font-size:.72rem; }
@@ -310,24 +321,15 @@
     .hero::before { background-position:62% center; animation:heroZoomMobile 14s ease-in-out infinite alternate; }
     .overlay { background:linear-gradient(to bottom,rgba(8,20,12,.38),rgba(8,20,12,.48) 50%,rgba(8,20,12,.2) 85%); }
     .hero-content { padding:0 1.25rem; }
-    .hero h1 { font-size:clamp(2.65rem,13vw,4.5rem); white-space:normal; }
+    .hero .hero-content h1 { margin-bottom:1rem; font-size:clamp(1.45rem,7.6vw,2.75rem)!important; line-height:1.18; white-space:normal; }
     .hero p { max-width:28rem; font-size:1.05rem; }
     .scroll-cue { bottom:1rem; }
-    .people { padding:4.5rem 1.25rem 5rem; }
-    .people h2 { margin-bottom:2.75rem; font-size:clamp(2.2rem,10vw,3.4rem); }
-    .founders-grid { grid-template-columns:1fr; gap:4rem; }
-    .ways { padding:4.5rem 1.25rem 5rem; }
-    .ways h2 { font-size:clamp(1.7rem,7.2vw,2.4rem); margin-bottom:2.75rem; }
-    .ways-nowrap { white-space:normal; }
-    .ways-grid { grid-template-columns:1fr; }
-    .way { padding:2rem 0; } .way+.way { border-left:0; border-top:1px solid rgba(244,239,229,.25); }
-    .looks-like { padding:4.25rem 1.25rem 5.5rem; }
-    .looks-like h2,.reflections h2 { font-size:clamp(2.2rem,10vw,3.4rem); margin-bottom:2.5rem; }
-    .looks-like-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .look-item { padding:1.75rem .8rem; }
-    .look-item:nth-child(odd) { border-left:0; }
-    .look-item:nth-child(n+3) { border-top:1px solid rgba(24,48,31,.18); }
-    .home-journeys-grid { grid-template-columns:1fr; gap:3.75rem; margin-top:4.5rem; }
+    .home-journeys { padding:1rem 1.25rem 5.5rem; }
+    .for-you { padding:4.5rem 1.25rem 5rem; }
+    .for-you-grid { grid-template-columns:1fr; gap:2.25rem; }
+    .for-you .for-you-inner h2 { margin-bottom:0; }
+    .home-journeys h2,.for-you h2,.reflections h2 { font-size:clamp(2.2rem,10vw,3.4rem); margin-bottom:2.5rem; }
+    .home-journeys-grid { grid-template-columns:1fr; gap:3.75rem; }
     .journey-tile-image { border-radius:1.15rem; }
     .journey-tile-copy { padding-top:1rem; }
     .flagship-carousel-arrow { width:2.65rem; height:2.65rem; font-size:1.7rem; }
@@ -335,5 +337,69 @@
     .reflections { padding:4.25rem 1.25rem 5rem; }
   }
   @keyframes heroZoomMobile { from { transform:scale(1.035); } to { transform:scale(1.09); } }
+
+  /* Days: one day in Yuksom, from pale morning to firelight */
+  main>.days,main>.people { animation:none!important; }
+
+  .hero :global(.hero-ridge) { z-index:2; height:clamp(2.5rem,6.5vw,6rem); }
+  .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
+  .home-journeys,.for-you { position:relative; }
+  .home-journeys { padding-top:clamp(2rem,4vw,3.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
+  .home-journeys .journey-tile-image { aspect-ratio:4/3; }
+  .for-you { padding-top:clamp(3rem,5vw,4.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
+  .journey-tile:nth-child(1) { --logo:#05a478; } .journey-tile:nth-child(2) { --logo:#007ba7; } .journey-tile:nth-child(3) { --logo:#ef7d00; }
+  .journey-tile-copy h3 { display:inline; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
+  .journey-tile:hover h3 { background-size:100% 3px; }
+  .journey-tile-copy h3+p { margin-top:.85rem; }
+  .for-you-item { border-top:0; padding-top:0; }
+  .cloth { display:block; width:9.5rem; height:auto; margin-bottom:1.35rem; }
+  .cloth-end { position:relative; z-index:2; height:clamp(74px,8vw,126px); margin-bottom:calc(clamp(74px,8vw,126px)*-.27); background:url('/patterns/lepcha-cloth-end.svg') 50% 0/auto 100% repeat-x; }
+  .people-inner { position:relative; }
+
+  .people { position:relative; z-index:2; display:flow-root; background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow-x:clip; }
+  .people-inner { width:min(1280px,92%); }
+  .story-link:hover { text-decoration-color:#ef7d00; text-decoration-thickness:3px; }
+
+
+  @media (min-width:761px) {
+    .journey-tile:nth-child(2) { margin-top:clamp(4rem,10vw,9rem); }
+    .journey-tile:nth-child(3) { margin-top:clamp(-9rem,-10vw,-4rem); }
+  }
+  @media (max-width:760px) {
+    .home-journeys,.for-you { padding-bottom:8rem; }
+  }
+  /* Days: equal frames on a wall that warms from morning to sunset */
+  .days { position:relative; color:#18301f; background:linear-gradient(180deg,#f4efe5 0%,#f8ecd2 32%,#f5dcb4 62%,#efbf97 84%,#e6a98f 100%); padding-top:clamp(3.5rem,6vw,5.5rem); overflow:clip; }
+  .days h2 { width:min(1280px,92%); margin:0 auto clamp(2.25rem,4vw,3.5rem); font-size:clamp(2.9rem,5.6vw,5.25rem)!important; font-weight:400; line-height:1; letter-spacing:-.025em; }
+  .gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.5rem,3.4vw,3.25rem); width:min(1280px,92%); margin:0 auto; }
+  .frame { margin:0; min-width:0; }
+  .frame:nth-child(even) { margin-top:clamp(1.75rem,4vw,3.75rem); }
+  .frame img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .frame h3 { margin:1.15rem 0 .5rem; font-size:clamp(1.3rem,1.75vw,1.65rem)!important; line-height:1.12; }
+  .frame p { margin:0; font-size:1rem; line-height:1.6; }
+  .days-sunset { position:relative; height:clamp(8.5rem,17vw,16rem); }
+  .days-sunset :global(.ridge-back) { height:84%; }
+  .days-sunset :global(.ridge-middle) { height:62%; }
+  .days-sunset :global(.ridge-front) { height:36%; }
+
+  .people-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(2rem,4.5vw,4.5rem); padding-bottom:clamp(3.5rem,6vw,5.5rem); }
+  .greetings { display:flex; flex-direction:column; margin:0; font-size:clamp(3rem,5.6vw,5.4rem)!important; font-weight:400; line-height:1; letter-spacing:-.03em; }
+  .badge { display:block; width:clamp(9rem,17vw,15rem); height:auto; margin-top:clamp(1.75rem,3vw,2.75rem); }
+  .conversation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,3.4vw,3.25rem); }
+  .voice--elan { margin-top:clamp(1.75rem,4vw,3.75rem); }
+  .voice-photo img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .voice blockquote { margin:1.35rem 0 1rem; font-size:clamp(1.6rem,2.5vw,2.4rem)!important; line-height:1.1; letter-spacing:-.01em; text-wrap:balance; }
+  .voice .person-name { margin:0 0 .5rem; font-size:1.1rem!important; }
+
+  @media (max-width:760px) {
+    .days h2 { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; }
+    .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.25rem 1.1rem; }
+    .frame:nth-child(even),.voice--elan { margin-top:0; }
+    .frame h3 { font-size:1.35rem!important; }
+    .people-inner { grid-template-columns:1fr; gap:2.25rem; }
+    .welcome { display:flex; align-items:center; justify-content:space-between; } .greetings { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; } .badge { width:min(38%,10rem); margin:0; }
+    .conversation { gap:1.1rem; }
+    .voice blockquote { font-size:clamp(1.35rem,6vw,1.7rem)!important; }
+  }
   @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; } }
 </style>
