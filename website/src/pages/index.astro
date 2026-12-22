@@ -153,10 +153,10 @@
           <h2 id="for-you-heading" class="reveal">Is this for you?</h2>
           <p class="for-you-lead reveal">It may be, if…</p>
           <div class="for-you-grid">
-            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-butterfly.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to learn, not only to experience</h3><p>You’re looking for a purpose beyond the trip itself: to understand another way of living, and perhaps your own.</p></article>
-            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-insects.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to take part</h3><p>You’d rather walk, forage or weave alongside people than watch. Life here is built on relationships, with family and neighbours, and with rivers, forests and mountains.</p></article>
-            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-bamboo.svg" alt="" width="192" height="64" loading="lazy" /><h3>You see local people as teachers</h3><p>They are more than hosts or guides. They believe that all beings in nature have spirits, and they ask, “How can nature and I take care of each other?”</p></article>
-            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-fern.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
+            <article class="for-you-item reveal"><h3>You want to learn, not only to experience</h3><p>You’re looking for a purpose beyond the trip itself: to understand another way of living, and perhaps your own.</p></article>
+            <article class="for-you-item reveal"><h3>You want to take part</h3><p>You’d rather walk, forage or weave alongside people than watch. Life here is built on relationships, with family and neighbours, and with rivers, forests and mountains.</p></article>
+            <article class="for-you-item reveal"><h3>You see local people as teachers</h3><p>They are more than hosts or guides. They believe that all beings in nature have spirits, and they ask, “How can nature and I take care of each other?”</p></article>
+            <article class="for-you-item reveal"><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
           </div>
         </div>
         <img class="deco f-moss" src="/paper/scrap-moss.webp" alt="" width="820" height="680" loading="lazy" decoding="async" />
@@ -170,7 +170,6 @@
         <div class="people-inner">
           <div class="welcome">
             <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
-            <img class="badge reveal" src="/patterns/silam-sakma.svg" alt="Silam Sakma, the diamond-shaped emblem of the Limboo community" width="980" height="980" loading="lazy" />
           </div>
           <div class="conversation">
             <article class="voice voice--zihui">
@@ -191,8 +190,8 @@
             </article>
           </div>
         </div>
-        <div class="cloth-end" aria-hidden="true"></div>
       </section>
+      <div class="tear tear-green" aria-hidden="true"></div>
 
       <section class="reflections" aria-labelledby="reflections-heading">
         <div class="reflections-inner">
@@ -375,9 +374,6 @@
   .journey-tile-copy h3 { display:inline; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
   .journey-tile:hover h3 { background-size:100% 3px; }
   .journey-tile-copy h3+p { margin-top:.85rem; }
-  .for-you-item { border-top:0; padding-top:0; }
-  .cloth { display:block; width:9.5rem; height:auto; margin-bottom:1.35rem; }
-  .cloth-end { position:relative; z-index:2; height:clamp(74px,8vw,126px); margin-bottom:calc(clamp(74px,8vw,126px)*-.27); background:url('/patterns/lepcha-cloth-end.svg') 50% 0/auto 100% repeat-x; }
   .people-inner { position:relative; }
 
   .people { position:relative; z-index:2; display:flow-root; background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow-x:clip; }
@@ -402,9 +398,8 @@
   .frame h3 { margin:1.15rem 0 .5rem; font-size:clamp(1.3rem,1.75vw,1.65rem)!important; line-height:1.12; }
   .frame p { margin:0; font-size:1rem; line-height:1.6; }
 
-  .people-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(2rem,4.5vw,4.5rem); padding-bottom:clamp(3.5rem,6vw,5.5rem); }
+  .people-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(2rem,4.5vw,4.5rem); padding-bottom:clamp(6.5rem,12vw,11rem); }
   .greetings { display:flex; flex-direction:column; margin:0; font-size:clamp(3rem,5.6vw,5.4rem)!important; font-weight:400; line-height:1; letter-spacing:-.03em; }
-  .badge { display:block; width:clamp(9rem,17vw,15rem); height:auto; margin-top:clamp(1.75rem,3vw,2.75rem); }
   .conversation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,3.4vw,3.25rem); }
   .voice--elan { margin-top:clamp(1.75rem,4vw,3.75rem); }
   .voice-photo img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
@@ -439,7 +434,9 @@
   .days,.home-journeys,.people,.for-you { background-color:#f4efe5; }
   .days { background-image:url('/paper/grain.png'),linear-gradient(180deg,#f4efe5 0%,#f8ecd2 32%,#f6dfb8 58%,#f1c39b 80%,#e9ad92 100%); }
   .home-journeys,.people { background-image:url('/paper/grain.png'); }
-  .for-you { background-color:#18301f; background-image:url('/paper/grain.png'); }
+  /* Overlap by a pixel so no hairline shows where the torn edge meets the section */
+  .for-you { z-index:4; margin-top:-1px; background-color:#18301f; background-image:url('/paper/grain.png'); }
+  :global(main .home-instagram) { background-image:url('/paper/grain.png')!important; }
   .days-sunset { position:relative; height:max(17.5rem,34vw); }
   .peaks { position:absolute; z-index:2; left:50%; bottom:min(-6vw,-1.5rem); width:max(100%,46rem); max-width:none; height:auto; transform:translateX(-50%); }
   .sun { z-index:1; left:33.5%; top:17%; width:max(7rem,15vw); }
@@ -465,7 +462,7 @@
     .sun { left:calc(50% - 7.65rem); }
     .f-moss,.p-sky { display:none; } .f-terra { right:-26%; bottom:-3%; width:13rem; }
     .p-fern { display:none; }
-    .welcome { display:flex; align-items:center; justify-content:space-between; } .greetings { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; } .badge { width:min(38%,10rem); margin:0; }
+    .welcome { display:flex; align-items:center; justify-content:space-between; } .greetings { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; }
     .conversation { gap:1.1rem; }
     .voice blockquote { font-size:clamp(1.35rem,6vw,1.7rem)!important; }
   }
