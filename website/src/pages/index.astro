@@ -49,6 +49,58 @@ import Ridge from '../components/Ridge.astro';
         <div class="scroll-cue" aria-hidden="true"><span class="scroll-label">SCROLL</span><span class="scroll-line"><span></span></span></div>
       </section>
 
+      <section class="days" aria-labelledby="days-heading">
+        <div class="days-light">
+          <h2 id="days-heading" class="reveal">What your <br />days look like</h2>
+          <article class="scene scene--morning">
+            <div class="scene-photos">
+              <img class="photo-main" src="/home-days/morning.webp" alt="People sharing a meal around a table on the lawn" width="1400" height="928" loading="lazy" decoding="async" />
+              <img class="photo-small" src="/home-days/morning-2.webp" alt="People preparing food together around a kitchen table" width="800" height="530" loading="lazy" decoding="async" />
+            </div>
+            <div class="scene-copy reveal">
+              <h3>Live with a local family</h3>
+              <p>Share a home in Yuksom, and long conversations in the kitchen.</p>
+            </div>
+          </article>
+          <article class="scene scene--day">
+            <div class="scene-photos">
+              <img class="photo-main" src="/home-days/day.webp" alt="Churning butter by hand in a wooden churn" width="1000" height="1497" loading="lazy" decoding="async" />
+              <img class="photo-small" src="/home-days/day-2.webp" alt="Carrying firewood into the kitchen" width="900" height="601" loading="lazy" decoding="async" />
+            </div>
+            <div class="scene-copy reveal">
+              <h3>Learn by doing</h3>
+              <p>Churn butter, make cheese and forage in the forest with village women.</p>
+            </div>
+          </article>
+          <article class="scene scene--trail">
+            <div class="scene-photos">
+              <img class="photo-main" src="/home-days/trail-wide.webp" alt="Walking a green hillside trail in West Sikkim" width="1500" height="1002" loading="lazy" decoding="async" />
+              <img class="photo-small" src="/home-days/trail-2.webp" alt="Snow-covered mountains above dark forest" width="900" height="601" loading="lazy" decoding="async" />
+            </div>
+            <div class="scene-copy reveal">
+              <h3>Walk a quiet trail</h3>
+              <p>Camp in the mountains, far from the tourist circuit.</p>
+            </div>
+          </article>
+          <div class="days-sunset" aria-hidden="true">
+            <Ridge line="snow" color="#c99a92" class="ridge-back" />
+            <Ridge line="mid" color="#7f7c98" class="ridge-middle" />
+            <Ridge line="near" color="#3f5686" class="ridge-front" />
+          </div>
+        </div>
+        <article class="scene-wide scene-wide--dusk">
+          <img class="photo-wide" src="/home-days/dusk.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="2000" height="1334" loading="lazy" decoding="async" />
+          <div class="scene-copy reveal">
+            <h3>Listen to the land</h3>
+            <p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p>
+          </div>
+        </article>
+        <article class="scene-wide scene-wide--night">
+          <img class="photo-wide" src="/home-days/night.webp" alt="People gathered around a fire outside a home at night" width="2000" height="1334" loading="lazy" decoding="async" />
+          <Ridge line="snow" color="#f4efe5" />
+        </article>
+      </section>
+
       <section class="home-journeys" aria-labelledby="home-journeys-heading">
         <div class="home-journeys-inner">
           <h2 id="home-journeys-heading" class="reveal">Our journeys</h2>
@@ -97,67 +149,7 @@ import Ridge from '../components/Ridge.astro';
             </article>
           </div>
         </div>
-      </section>
-
-      <section class="days" aria-labelledby="days-heading">
-        <div class="days-light">
-          <h2 id="days-heading" class="reveal">What your <br />days look like</h2>
-          <article class="scene scene--morning">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/morning.webp" alt="People sharing a meal around a table on the lawn" width="1400" height="928" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/morning-2.webp" alt="People preparing food together around a kitchen table" width="800" height="530" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <p class="scene-time"><span>Morning</span></p>
-              <h3>Live with a local family</h3>
-              <p>Share a home in Yuksom, and long conversations in the kitchen.</p>
-            </div>
-          </article>
-          <article class="scene scene--day">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/day.webp" alt="Churning butter by hand in a wooden churn" width="1000" height="1497" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/day-2.webp" alt="Carrying firewood into the kitchen" width="900" height="601" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <p class="scene-time"><span>Midday</span></p>
-              <h3>Learn by doing</h3>
-              <p>Churn butter, make cheese and forage in the forest with village women.</p>
-            </div>
-          </article>
-          <article class="scene scene--trail">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/trail-wide.webp" alt="Walking a green hillside trail in West Sikkim" width="1500" height="1002" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/trail-2.webp" alt="Snow-covered mountains above dark forest" width="900" height="601" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <p class="scene-time"><span>Late afternoon</span></p>
-              <h3>Walk a quiet trail</h3>
-              <p>Camp in the mountains, far from the tourist circuit.</p>
-            </div>
-          </article>
-          <div class="days-sunset" aria-hidden="true">
-            <Ridge line="snow" color="#c99a92" class="ridge-back" />
-            <Ridge line="mid" color="#7f7c98" class="ridge-middle" />
-            <Ridge line="near" color="#3f5686" class="ridge-front" />
-          </div>
-        </div>
-        <article class="scene-wide scene-wide--dusk">
-          <img class="photo-wide" src="/home-days/dusk.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="2000" height="1334" loading="lazy" decoding="async" />
-          <div class="scene-copy reveal">
-            <p class="scene-time"><span>Dusk</span></p>
-            <h3>Listen to the land</h3>
-            <p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p>
-          </div>
-        </article>
-        <article class="scene-wide scene-wide--night">
-          <img class="photo-wide" src="/home-days/night.webp" alt="People gathered around a fire outside a home at night" width="2000" height="1334" loading="lazy" decoding="async" />
-          <div class="scene-copy reveal">
-            <p class="scene-time"><span>Night</span></p>
-            <h3>Stay for the stories</h3>
-            <p>Gather around the fire, and share your own.</p>
-          </div>
-          <Ridge line="near" color="#18301f" />
-        </article>
+        <Ridge line="near" color="#18301f" />
       </section>
 
       <section class="for-you" aria-labelledby="for-you-heading">
@@ -165,10 +157,10 @@ import Ridge from '../components/Ridge.astro';
           <h2 id="for-you-heading" class="reveal">Is this for you?</h2>
           <p class="for-you-lead reveal">It may be, if…</p>
           <div class="for-you-grid">
-            <article class="for-you-item reveal"><h3>You want to learn, not only to experience</h3><p>You’re looking for a purpose beyond the trip itself: to understand another way of living, and perhaps your own.</p></article>
-            <article class="for-you-item reveal"><h3>You want to take part</h3><p>You’d rather walk, forage or weave alongside people than watch. Life here is built on relationships, with family and neighbours, and with rivers, forests and mountains.</p></article>
-            <article class="for-you-item reveal"><h3>You see local people as teachers</h3><p>They are more than hosts or guides. They believe that all beings in nature have spirits, and they ask, “How can nature and I take care of each other?”</p></article>
-            <article class="for-you-item reveal"><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-butterfly.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to learn, not only to experience</h3><p>You’re looking for a purpose beyond the trip itself: to understand another way of living, and perhaps your own.</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-insects.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want to take part</h3><p>You’d rather walk, forage or weave alongside people than watch. Life here is built on relationships, with family and neighbours, and with rivers, forests and mountains.</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-bamboo.svg" alt="" width="192" height="64" loading="lazy" /><h3>You see local people as teachers</h3><p>They are more than hosts or guides. They believe that all beings in nature have spirits, and they ask, “How can nature and I take care of each other?”</p></article>
+            <article class="for-you-item reveal"><img class="cloth" src="/patterns/lepcha-fern.svg" alt="" width="192" height="64" loading="lazy" /><h3>You want time to reflect</h3><p>You’re ready to slow down and quiet the noise within and around you, so you can make sense of what you’ve learned and hear what really matters to you.</p></article>
           </div>
         </div>
         <Ridge line="snow" color="#f4efe5" />
@@ -176,6 +168,7 @@ import Ridge from '../components/Ridge.astro';
 
       <section class="people" aria-labelledby="people-heading">
         <div class="people-inner">
+          <figure class="badge reveal"><img src="/patterns/silam-sakma.svg" alt="Silam Sakma, the diamond-shaped emblem of the Limboo community" width="980" height="980" loading="lazy" /></figure>
           <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
           <div class="conversation">
             <article class="voice voice--zihui">
@@ -196,7 +189,7 @@ import Ridge from '../components/Ridge.astro';
             </article>
           </div>
         </div>
-        <div class="weave" aria-hidden="true"></div>
+        <div class="cloth-end" aria-hidden="true"></div>
       </section>
 
       <section class="reflections" aria-labelledby="reflections-heading">
@@ -379,8 +372,6 @@ import Ridge from '../components/Ridge.astro';
   .photo-main { width:100%; }
   .photo-small { position:absolute; border:clamp(.35rem,.7vw,.6rem) solid #fffaf1; box-shadow:0 18px 40px rgba(24,48,31,.18); }
   .scene-copy { grid-row:1; }
-  .scene-time { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .7rem; margin:0 0 1rem; font-size:var(--type-small); }
-  .scene-time span { font-family:var(--font-display); font-style:italic; font-size:clamp(1.35rem,1.9vw,1.75rem); border-bottom:3px solid var(--logo); line-height:1.25; }
   .scene-copy h3 { margin:0 0 .75rem; font-size:clamp(1.85rem,3vw,2.9rem)!important; line-height:1.06; text-wrap:balance; }
   .scene-copy>p:last-child { margin:0; max-width:27rem; font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.65; }
   .scene--morning { --logo:#05a478; } .scene--day { --logo:#007ba7; } .scene--trail { --logo:#ef7d00; } .scene-wide { --logo:#ef7d00; }
@@ -415,17 +406,20 @@ import Ridge from '../components/Ridge.astro';
   .hero :global(.hero-ridge) { z-index:2; height:clamp(2.5rem,6.5vw,6rem); }
   .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
   .home-journeys,.for-you { position:relative; }
-  .home-journeys { padding-bottom:clamp(3rem,6vw,5rem); }
+  .home-journeys { padding-bottom:clamp(8rem,17vw,16rem); }
   .for-you { padding-bottom:clamp(8rem,17vw,16rem); }
   .journey-tile:nth-child(1) { --logo:#05a478; } .journey-tile:nth-child(2) { --logo:#007ba7; } .journey-tile:nth-child(3) { --logo:#ef7d00; }
   .journey-tile-copy h3 { display:inline; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
   .journey-tile:hover h3 { background-size:100% 3px; }
   .journey-tile-copy h3+p { margin-top:.85rem; }
   .for-you-item { border-top:0; padding-top:0; }
-  .for-you-item::before { content:""; display:block; width:6.75rem; height:18px; margin-bottom:1.35rem; background:url('/weave.svg') 0 0/27px 18px repeat-x; }
-  .weave { height:36px; background:url('/weave.svg') 0 0/54px 36px repeat-x; }
+  .cloth { display:block; width:9.5rem; height:auto; margin-bottom:1.35rem; }
+  .cloth-end { position:relative; z-index:2; height:clamp(74px,8vw,126px); margin-bottom:calc(clamp(74px,8vw,126px)*-.27); background:url('/patterns/lepcha-cloth-end.svg') 50% 0/auto 100% repeat-x; }
+  .people-inner { position:relative; }
+  .badge { position:absolute; right:0; top:0; width:clamp(8.5rem,20vw,18rem); margin:0; }
+  .badge img { display:block; width:100%; height:auto; }
 
-  .people { background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow:clip; }
+  .people { position:relative; z-index:2; display:flow-root; background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow-x:clip; }
   .people-inner { width:min(1280px,92%); }
   .greetings { display:flex; flex-direction:column; margin:0 0 clamp(3rem,6vw,5.5rem); font-size:clamp(3.1rem,8.6vw,8rem)!important; font-weight:400; line-height:.98; letter-spacing:-.03em; }
   .greetings span:nth-child(2) { margin-left:22%; } .greetings span:nth-child(3) { margin-left:58%; }
@@ -462,9 +456,7 @@ import Ridge from '../components/Ridge.astro';
     .days .scene .scene-photos { margin:0; }
     .scene .photo-main,.scene--day .photo-main { aspect-ratio:4/5; } .scene--morning .photo-main { aspect-ratio:6/5; } .scene--trail .photo-main { object-position:62% 50%; }
     .days .scene .photo-small { width:min(44%,11rem); left:auto; right:4.35vw; top:calc(100% - 2.25rem); bottom:auto; transform:rotate(2deg); }
-    .days .scene .scene-copy { margin:0; padding:1.75rem 4.35vw 0; }
-    .scene .scene-time { min-height:4.25rem; margin-bottom:.75rem; align-items:flex-start; }
-    .scene-copy .scene-time span { font-size:clamp(1.3rem,6.4vw,1.6rem); }
+    .days .scene .scene-copy { margin:0; padding:6.5rem 4.35vw 0; }
     .scene-copy h3 { font-size:clamp(2.2rem,10vw,2.9rem)!important; line-height:1.04; }
     .days .scene--trail { margin-bottom:0; }
     .days-sunset { height:15rem; }
@@ -475,8 +467,8 @@ import Ridge from '../components/Ridge.astro';
     .greetings span:nth-child(2) { margin-left:12%; } .greetings span:nth-child(3) { margin-left:42%; }
     .voice--zihui .voice-photo { margin:0 16% 0 -4.35vw; } .voice--elan .voice-photo { margin:0 -4.35vw 0 26%; }
     .voice--zihui .voice-copy,.voice--elan .voice-copy { padding:1.75rem 0 0; text-align:left; } .voice--elan { margin-top:4.5rem; } .voice--elan .voice-copy { margin-left:26%; }
-    .home-journeys { padding-bottom:2.5rem; }
-    .for-you { padding-bottom:8rem; }
+    .home-journeys,.for-you { padding-bottom:8rem; }
+    .badge { width:7.75rem; top:-1rem; }
   }
   @media (min-width:521px) and (max-width:760px) { .days .scene .scene-photos .photo-main { aspect-ratio:3/2; } }
   @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; } }
