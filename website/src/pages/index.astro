@@ -457,14 +457,19 @@ import Ridge from '../components/Ridge.astro';
   @keyframes photoDrift { from { translate:0 38px; } to { translate:0 -38px; } }
   @media (max-width:760px) {
     .scene,.voice { display:block; }
-    .scene { margin-bottom:5rem; }
-    .scene-copy,.scene--morning .scene-copy,.scene--day .scene-copy,.scene--trail .scene-copy { padding:0; margin-top:3.75rem; }
-    .scene--morning .scene-photos { margin:0 14% 0 -4.35vw; } .scene--morning .photo-small { width:52%; right:-15%; top:auto; bottom:-15%; }
-    .scene--day .scene-photos { margin-left:20%; margin-right:-4.35vw; } .scene--day .photo-small { width:64%; left:-25%; top:auto; bottom:-7%; }
-    .scene--trail .scene-photos { margin:0 -4.35vw; } .scene--trail .photo-small { width:46%; left:4%; top:auto; bottom:-15%; }
-    .scene--day .scene-copy { margin-left:20%; }
-    .scene-wide { min-height:40rem; } .scene-wide--dusk .photo-wide { object-position:64% 100%; }
-    .scene-wide--night { min-height:42rem; } .scene-wide--night .photo-wide { height:78%; object-position:36% 50%; }
+    .days h2 { font-size:clamp(3.2rem,15.5vw,4.6rem)!important; margin-bottom:2.25rem; }
+    .days .scene { width:100%; margin-bottom:5.5rem; }
+    .days .scene .scene-photos { margin:0; }
+    .scene .photo-main,.scene--day .photo-main { aspect-ratio:4/5; } .scene--morning .photo-main { aspect-ratio:6/5; } .scene--trail .photo-main { object-position:62% 50%; }
+    .days .scene .photo-small { width:min(44%,11rem); left:auto; right:4.35vw; top:calc(100% - 2.25rem); bottom:auto; transform:rotate(2deg); }
+    .days .scene .scene-copy { margin:0; padding:1.75rem 4.35vw 0; }
+    .scene .scene-time { min-height:4.25rem; margin-bottom:.75rem; align-items:flex-start; }
+    .scene-copy .scene-time span { font-size:clamp(1.3rem,6.4vw,1.6rem); }
+    .scene-copy h3 { font-size:clamp(2.2rem,10vw,2.9rem)!important; line-height:1.04; }
+    .days .scene--trail { margin-bottom:0; }
+    .days-sunset { height:15rem; }
+    .scene-wide { min-height:46rem; } .scene-wide--dusk .photo-wide { object-position:64% 100%; }
+    .scene-wide--night { min-height:46rem; } .scene-wide--night .photo-wide { height:78%; object-position:36% 50%; }
     .scene-wide--night::after { background:linear-gradient(180deg,transparent 30%,#0c1220 76%); }
     .scene-wide--night .scene-copy { padding:0 0 6.5rem; }
     .greetings span:nth-child(2) { margin-left:12%; } .greetings span:nth-child(3) { margin-left:42%; }
@@ -473,5 +478,6 @@ import Ridge from '../components/Ridge.astro';
     .home-journeys { padding-bottom:2.5rem; }
     .for-you { padding-bottom:8rem; }
   }
+  @media (min-width:521px) and (max-width:760px) { .days .scene .scene-photos .photo-main { aspect-ratio:3/2; } }
   @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; } }
 </style>
