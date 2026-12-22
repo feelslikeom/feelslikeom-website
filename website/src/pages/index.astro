@@ -42,7 +42,7 @@
         <div class="overlay"></div>
         <div class="hero-content hero-reveal">
           <h1>How are you changed, <br />when land becomes kin?</h1>
-          <p>Place-based immersions <span class="hero-place">in Yuksom, Sikkim</span></p>
+          <p>Small-group place-based immersions <span class="hero-place">in Yuksom, Sikkim</span></p>
         </div>
         <div class="scroll-cue" aria-hidden="true"><span class="scroll-label">SCROLL</span><span class="scroll-line"><span></span></span></div>
       </section>
@@ -209,7 +209,9 @@
   .overlay { position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse at center,rgba(8,20,12,.5),rgba(8,20,12,.36) 45%,rgba(8,20,12,.16) 100%); pointer-events:none; }
   .hero-content { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 4%; text-align:center; }
   .hero-reveal { animation:heroReveal 1.1s cubic-bezier(.22,.61,.36,1) 120ms both; }
-  .hero h1 { margin:0 0 1rem; font-size:clamp(3rem,6vw,6.5rem); line-height:.95; white-space:nowrap; }
+  /* Smaller than the shared --type-display size, so it needs !important to win over type-system.css. */
+  .hero .hero-content h1 { margin:0 0 1.25rem; font-size:clamp(2.5rem,4vw,4rem)!important; line-height:1.14; letter-spacing:-.01em; white-space:nowrap; }
+  .hero .hero-content p { font-size:clamp(1.05rem,1.45vw,1.4rem)!important; }
   .hero-place { white-space:nowrap; }
   .hero p { margin:0; font-size:clamp(1.05rem,2vw,1.4rem); line-height:1.55; }
   .scroll-cue { position:absolute; left:50%; bottom:1.25rem; z-index:3; display:flex; flex-direction:column; align-items:center; gap:.55rem; transform:translateX(-50%); color:white; }
@@ -310,7 +312,7 @@
     .hero::before { background-position:62% center; animation:heroZoomMobile 14s ease-in-out infinite alternate; }
     .overlay { background:linear-gradient(to bottom,rgba(8,20,12,.38),rgba(8,20,12,.48) 50%,rgba(8,20,12,.2) 85%); }
     .hero-content { padding:0 1.25rem; }
-    .hero h1 { font-size:clamp(2.65rem,13vw,4.5rem); white-space:normal; }
+    .hero .hero-content h1 { margin-bottom:1rem; font-size:clamp(1.45rem,7.6vw,2.75rem)!important; line-height:1.18; white-space:normal; }
     .hero p { max-width:28rem; font-size:1.05rem; }
     .scroll-cue { bottom:1rem; }
     .people { padding:4.5rem 1.25rem 5rem; }
