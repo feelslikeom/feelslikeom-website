@@ -50,55 +50,30 @@ import Ridge from '../components/Ridge.astro';
       </section>
 
       <section class="days" aria-labelledby="days-heading">
-        <div class="days-light">
-          <h2 id="days-heading" class="reveal">What your <br />days look like</h2>
-          <article class="scene scene--morning">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/morning.webp" alt="People sharing a meal around a table on the lawn" width="1400" height="928" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/morning-2.webp" alt="People preparing food together around a kitchen table" width="800" height="530" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <h3>Live with a local family</h3>
-              <p>Share a home in Yuksom, and long conversations in the kitchen.</p>
-            </div>
-          </article>
-          <article class="scene scene--day">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/day.webp" alt="Churning butter by hand in a wooden churn" width="1000" height="1497" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/day-2.webp" alt="Carrying firewood into the kitchen" width="900" height="601" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <h3>Learn by doing</h3>
-              <p>Churn butter, make cheese and forage in the forest with village women.</p>
-            </div>
-          </article>
-          <article class="scene scene--trail">
-            <div class="scene-photos">
-              <img class="photo-main" src="/home-days/trail-wide.webp" alt="Walking a green hillside trail in West Sikkim" width="1500" height="1002" loading="lazy" decoding="async" />
-              <img class="photo-small" src="/home-days/trail-2.webp" alt="Snow-covered mountains above dark forest" width="900" height="601" loading="lazy" decoding="async" />
-            </div>
-            <div class="scene-copy reveal">
-              <h3>Walk a quiet trail</h3>
-              <p>Camp in the mountains, far from the tourist circuit.</p>
-            </div>
-          </article>
-          <div class="days-sunset" aria-hidden="true">
-            <Ridge line="snow" color="#c99a92" class="ridge-back" />
-            <Ridge line="mid" color="#7f7c98" class="ridge-middle" />
-            <Ridge line="near" color="#3f5686" class="ridge-front" />
-          </div>
+        <h2 id="days-heading" class="reveal">What your days look like</h2>
+        <div class="gallery">
+          <figure class="frame reveal">
+            <img src="/home-days/family.webp" alt="People sharing a meal around a table on the lawn" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Live with a local family</h3><p>Share a home in Yuksom, and long conversations in the kitchen.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/learn.webp" alt="Churning butter by hand in a wooden churn" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Learn by doing</h3><p>Churn butter, make cheese and forage in the forest with village women.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/trail.webp" alt="Walking a green hillside trail in West Sikkim" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Walk a quiet trail</h3><p>Camp in the mountains, far from the tourist circuit.</p></figcaption>
+          </figure>
+          <figure class="frame reveal">
+            <img src="/home-days/spirit.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><h3>Listen to the land</h3><p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p></figcaption>
+          </figure>
         </div>
-        <article class="scene-wide scene-wide--dusk">
-          <img class="photo-wide" src="/home-days/dusk.webp" alt="A person sitting in stillness, facing snow-covered mountains at dusk" width="2000" height="1334" loading="lazy" decoding="async" />
-          <div class="scene-copy reveal">
-            <h3>Listen to the land</h3>
-            <p>Here, forests, rivers and mountains have spirits. Set an intention by the lake, and make room for stillness.</p>
-          </div>
-        </article>
-        <article class="scene-wide scene-wide--night">
-          <img class="photo-wide" src="/home-days/night.webp" alt="People gathered around a fire outside a home at night" width="2000" height="1334" loading="lazy" decoding="async" />
-          <Ridge line="snow" color="#f4efe5" />
-        </article>
+        <div class="days-sunset" aria-hidden="true">
+          <Ridge line="snow" color="#d3a196" class="ridge-back" />
+          <Ridge line="mid" color="#8f86a0" class="ridge-middle" />
+          <Ridge line="near" color="#f4efe5" class="ridge-front" />
+        </div>
       </section>
 
       <section class="home-journeys" aria-labelledby="home-journeys-heading">
@@ -168,8 +143,10 @@ import Ridge from '../components/Ridge.astro';
 
       <section class="people" aria-labelledby="people-heading">
         <div class="people-inner">
-          <figure class="badge reveal"><img src="/patterns/silam-sakma.svg" alt="Silam Sakma, the diamond-shaped emblem of the Limboo community" width="980" height="980" loading="lazy" /></figure>
-          <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
+          <div class="welcome">
+            <h2 id="people-heading" class="greetings reveal"><span>Sewaro.</span> <span>Khamree.</span> <span>Hello.</span></h2>
+            <img class="badge reveal" src="/patterns/silam-sakma.svg" alt="Silam Sakma, the diamond-shaped emblem of the Limboo community" width="980" height="980" loading="lazy" />
+          </div>
           <div class="conversation">
             <article class="voice voice--zihui">
               <div class="voice-photo"><img src="/zi-hui.JPG" alt="Zi Hui walking through a village in Sikkim" loading="lazy" decoding="async" /></div>
@@ -363,51 +340,13 @@ import Ridge from '../components/Ridge.astro';
 
   /* Days: one day in Yuksom, from pale morning to firelight */
   main>.days,main>.people { animation:none!important; }
-  .days { position:relative; color:#18301f; background:#101a2b; overflow:clip; }
-  .days-light { background:linear-gradient(180deg,#f4efe5 0%,#f8ecd2 30%,#f5dcb4 58%,#efbf97 82%,#e6a98f 100%); padding-top:clamp(3.5rem,7vw,6.5rem); }
-  .days h2 { width:min(1280px,92%); margin:0 auto clamp(2.5rem,5vw,4.5rem); font-size:clamp(3rem,7.2vw,6.75rem)!important; font-weight:400; line-height:.98; letter-spacing:-.025em; }
-  .scene { position:relative; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:end; width:min(1280px,92%); margin:0 auto clamp(5rem,10vw,9rem); }
-  .scene-photos { position:relative; grid-row:1; }
-  .scene-photos img { display:block; height:auto; object-fit:cover; }
-  .photo-main { width:100%; }
-  .photo-small { position:absolute; border:clamp(.35rem,.7vw,.6rem) solid #fffaf1; box-shadow:0 18px 40px rgba(24,48,31,.18); }
-  .scene-copy { grid-row:1; }
-  .scene-copy h3 { margin:0 0 .75rem; font-size:clamp(1.85rem,3vw,2.9rem)!important; line-height:1.06; text-wrap:balance; }
-  .scene-copy>p:last-child { margin:0; max-width:27rem; font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.65; }
-  .scene--morning { --logo:#05a478; } .scene--day { --logo:#007ba7; } .scene--trail { --logo:#ef7d00; } .scene-wide { --logo:#ef7d00; }
-  .scene--morning .scene-photos { grid-column:1/9; margin-left:-4vw; }
-  .scene--morning .photo-small { width:36%; right:-14%; top:-9%; transform:rotate(2deg); }
-  .scene--morning .scene-copy { grid-column:9/13; padding-left:clamp(1.5rem,3vw,3rem); }
-  .scene--day .scene-photos { grid-column:7/13; }
-  .scene--day .photo-main { aspect-ratio:4/5; }
-  .scene--day .photo-small { width:58%; left:-34%; top:9%; transform:rotate(-2.5deg); }
-  .scene--day .scene-copy { grid-column:2/7; padding:0 clamp(1.5rem,4vw,4rem) clamp(2rem,6vw,5rem) 0; }
-  .scene--trail { margin-bottom:0; }
-  .scene--trail .scene-photos { grid-column:4/13; margin-right:-4vw; }
-  .scene--trail .photo-small { width:34%; left:-20%; top:12%; transform:rotate(-1.5deg); }
-  .scene--trail .scene-copy { grid-column:1/4; padding-right:1.5rem; }
-  .days-sunset { position:relative; height:clamp(11rem,27vw,25rem); }
-  .days-sunset :global(.ridge-back) { height:86%; }
-  .days-sunset :global(.ridge-middle) { height:62%; }
-  .days-sunset :global(.ridge-front) { height:42%; }
-  .scene-wide { position:relative; min-height:min(100svh,62vw); display:flex; align-items:flex-start; color:#fffaf1; overflow:hidden; }
-  .photo-wide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .scene-wide .scene-copy { position:relative; z-index:2; width:min(1280px,92%); margin:0 auto; }
-  .scene-wide--dusk { background:#3f5686; }
-  .scene-wide--dusk .photo-wide { object-position:60% 100%; -webkit-mask-image:linear-gradient(transparent 0,#000 34%); mask-image:linear-gradient(transparent 0,#000 34%); }
-  .scene-wide--dusk::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(30,45,82,0),rgba(30,45,82,.42) 14%,rgba(30,45,82,.32) 45%,transparent 65%,#0c1220 100%); }
-  .scene-wide--dusk .scene-copy { padding:clamp(2rem,5vw,4.5rem) 0; }
-  .scene-wide--night { align-items:flex-end; background:#0c1220; min-height:min(108svh,68vw); }
-  .scene-wide--night .photo-wide { object-position:42% 50%; -webkit-mask-image:linear-gradient(transparent 0,#000 30%); mask-image:linear-gradient(transparent 0,#000 30%); }
-  .scene-wide--night::after { content:""; position:absolute; inset:0; background:radial-gradient(60% 65% at 82% 80%,rgba(8,12,20,.86),transparent),linear-gradient(180deg,transparent 45%,rgba(8,12,20,.6)); }
-  .scene-wide--night .scene-copy { padding:0 0 clamp(8rem,14vw,13rem) 58%; }
-  .scene-wide :global(.ridge) { z-index:3; }
 
   .hero :global(.hero-ridge) { z-index:2; height:clamp(2.5rem,6.5vw,6rem); }
   .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
   .home-journeys,.for-you { position:relative; }
-  .home-journeys { padding-bottom:clamp(8rem,17vw,16rem); }
-  .for-you { padding-bottom:clamp(8rem,17vw,16rem); }
+  .home-journeys { padding-top:clamp(2rem,4vw,3.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
+  .home-journeys .journey-tile-image { aspect-ratio:4/3; }
+  .for-you { padding-top:clamp(3rem,5vw,4.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
   .journey-tile:nth-child(1) { --logo:#05a478; } .journey-tile:nth-child(2) { --logo:#007ba7; } .journey-tile:nth-child(3) { --logo:#ef7d00; }
   .journey-tile-copy h3 { display:inline; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
   .journey-tile:hover h3 { background-size:100% 3px; }
@@ -416,60 +355,51 @@ import Ridge from '../components/Ridge.astro';
   .cloth { display:block; width:9.5rem; height:auto; margin-bottom:1.35rem; }
   .cloth-end { position:relative; z-index:2; height:clamp(74px,8vw,126px); margin-bottom:calc(clamp(74px,8vw,126px)*-.27); background:url('/patterns/lepcha-cloth-end.svg') 50% 0/auto 100% repeat-x; }
   .people-inner { position:relative; }
-  .badge { position:absolute; right:0; top:0; width:clamp(8.5rem,20vw,18rem); margin:0; }
-  .badge img { display:block; width:100%; height:auto; }
 
   .people { position:relative; z-index:2; display:flow-root; background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow-x:clip; }
   .people-inner { width:min(1280px,92%); }
-  .greetings { display:flex; flex-direction:column; margin:0 0 clamp(3rem,6vw,5.5rem); font-size:clamp(3.1rem,8.6vw,8rem)!important; font-weight:400; line-height:.98; letter-spacing:-.03em; }
-  .greetings span:nth-child(2) { margin-left:22%; } .greetings span:nth-child(3) { margin-left:58%; }
-  .conversation { padding-bottom:clamp(5rem,10vw,9rem); }
-  .voice { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:center; }
-  .voice-photo { grid-row:1; overflow:hidden; }
-  .voice-photo img { display:block; width:100%; height:100%; object-fit:cover; }
-  .voice-copy { grid-row:1; position:relative; z-index:1; }
-  .voice blockquote { margin:0 0 1.75rem; font-size:clamp(2.1rem,4.6vw,4.4rem)!important; line-height:1.04; letter-spacing:-.02em; text-wrap:balance; }
-  .voice .person-name { margin:0 0 .75rem; font-size:clamp(1.15rem,1.5vw,1.4rem)!important; }
-  .voice--zihui .voice-photo { grid-column:1/7; aspect-ratio:4/5; margin-left:-4vw; }
-  .voice--zihui .voice-copy { grid-column:7/13; padding:0 0 clamp(4rem,12vw,11rem) clamp(1.75rem,4vw,4rem); }
-  .voice--elan { margin-top:clamp(-11rem,-12vw,-4rem); }
-  .voice--elan .voice-photo { grid-column:8/13; aspect-ratio:4/5; }
-  .voice--elan .voice-copy { grid-column:2/8; padding:clamp(9rem,19vw,17rem) clamp(1.75rem,4vw,4rem) 0 0; text-align:right; }
   .story-link:hover { text-decoration-color:#ef7d00; text-decoration-thickness:3px; }
 
 
-  @media (min-width:761px) and (max-width:1050px) { .scene--trail .photo-small { top:-9%; } }
   @media (min-width:761px) {
     .journey-tile:nth-child(2) { margin-top:clamp(4rem,10vw,9rem); }
     .journey-tile:nth-child(3) { margin-top:clamp(-9rem,-10vw,-4rem); }
   }
-  @supports (animation-timeline:view()) {
-    @media (prefers-reduced-motion:no-preference) {
-      .photo-small { animation:photoDrift linear both; animation-timeline:view(); }
-    }
-  }
-  @keyframes photoDrift { from { translate:0 38px; } to { translate:0 -38px; } }
   @media (max-width:760px) {
-    .scene,.voice { display:block; }
-    .days h2 { font-size:clamp(3.2rem,15.5vw,4.6rem)!important; margin-bottom:2.25rem; }
-    .days .scene { width:100%; margin-bottom:5.5rem; }
-    .days .scene .scene-photos { margin:0; }
-    .scene .photo-main,.scene--day .photo-main { aspect-ratio:4/5; } .scene--morning .photo-main { aspect-ratio:6/5; } .scene--trail .photo-main { object-position:62% 50%; }
-    .days .scene .photo-small { width:min(44%,11rem); left:auto; right:4.35vw; top:calc(100% - 2.25rem); bottom:auto; transform:rotate(2deg); }
-    .days .scene .scene-copy { margin:0; padding:6.5rem 4.35vw 0; }
-    .scene-copy h3 { font-size:clamp(2.2rem,10vw,2.9rem)!important; line-height:1.04; }
-    .days .scene--trail { margin-bottom:0; }
-    .days-sunset { height:15rem; }
-    .scene-wide { min-height:46rem; } .scene-wide--dusk .photo-wide { object-position:64% 100%; }
-    .scene-wide--night { min-height:46rem; } .scene-wide--night .photo-wide { height:78%; object-position:36% 50%; }
-    .scene-wide--night::after { background:linear-gradient(180deg,transparent 30%,#0c1220 76%); }
-    .scene-wide--night .scene-copy { padding:0 0 6.5rem; }
-    .greetings span:nth-child(2) { margin-left:12%; } .greetings span:nth-child(3) { margin-left:42%; }
-    .voice--zihui .voice-photo { margin:0 16% 0 -4.35vw; } .voice--elan .voice-photo { margin:0 -4.35vw 0 26%; }
-    .voice--zihui .voice-copy,.voice--elan .voice-copy { padding:1.75rem 0 0; text-align:left; } .voice--elan { margin-top:4.5rem; } .voice--elan .voice-copy { margin-left:26%; }
     .home-journeys,.for-you { padding-bottom:8rem; }
-    .badge { width:7.75rem; top:-1rem; }
   }
-  @media (min-width:521px) and (max-width:760px) { .days .scene .scene-photos .photo-main { aspect-ratio:3/2; } }
+  /* Days: equal frames on a wall that warms from morning to sunset */
+  .days { position:relative; color:#18301f; background:linear-gradient(180deg,#f4efe5 0%,#f8ecd2 32%,#f5dcb4 62%,#efbf97 84%,#e6a98f 100%); padding-top:clamp(3.5rem,6vw,5.5rem); overflow:clip; }
+  .days h2 { width:min(1280px,92%); margin:0 auto clamp(2.25rem,4vw,3.5rem); font-size:clamp(2.9rem,5.6vw,5.25rem)!important; font-weight:400; line-height:1; letter-spacing:-.025em; }
+  .gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.5rem,3.4vw,3.25rem); width:min(1280px,92%); margin:0 auto; }
+  .frame { margin:0; min-width:0; }
+  .frame:nth-child(even) { margin-top:clamp(1.75rem,4vw,3.75rem); }
+  .frame img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .frame h3 { margin:1.15rem 0 .5rem; font-size:clamp(1.3rem,1.75vw,1.65rem)!important; line-height:1.12; }
+  .frame p { margin:0; font-size:1rem; line-height:1.6; }
+  .days-sunset { position:relative; height:clamp(8.5rem,17vw,16rem); }
+  .days-sunset :global(.ridge-back) { height:84%; }
+  .days-sunset :global(.ridge-middle) { height:62%; }
+  .days-sunset :global(.ridge-front) { height:36%; }
+
+  .people-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(2rem,4.5vw,4.5rem); padding-bottom:clamp(3.5rem,6vw,5.5rem); }
+  .greetings { display:flex; flex-direction:column; margin:0; font-size:clamp(3rem,5.6vw,5.4rem)!important; font-weight:400; line-height:1; letter-spacing:-.03em; }
+  .badge { display:block; width:clamp(9rem,17vw,15rem); height:auto; margin-top:clamp(1.75rem,3vw,2.75rem); }
+  .conversation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,3.4vw,3.25rem); }
+  .voice--elan { margin-top:clamp(1.75rem,4vw,3.75rem); }
+  .voice-photo img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  .voice blockquote { margin:1.35rem 0 1rem; font-size:clamp(1.6rem,2.5vw,2.4rem)!important; line-height:1.1; letter-spacing:-.01em; text-wrap:balance; }
+  .voice .person-name { margin:0 0 .5rem; font-size:1.1rem!important; }
+
+  @media (max-width:760px) {
+    .days h2 { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; }
+    .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.25rem 1.1rem; }
+    .frame:nth-child(even),.voice--elan { margin-top:0; }
+    .frame h3 { font-size:1.35rem!important; }
+    .people-inner { grid-template-columns:1fr; gap:2.25rem; }
+    .welcome { display:flex; align-items:center; justify-content:space-between; } .greetings { font-size:clamp(2.7rem,12.6vw,3.9rem)!important; } .badge { width:min(38%,10rem); margin:0; }
+    .conversation { gap:1.1rem; }
+    .voice blockquote { font-size:clamp(1.35rem,6vw,1.7rem)!important; }
+  }
   @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; } }
 </style>
