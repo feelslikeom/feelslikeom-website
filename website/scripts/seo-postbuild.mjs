@@ -50,6 +50,11 @@ const pages = {
     description: 'Get in touch with Feels Like Om to ask about upcoming journeys, retreats, availability, collaborations or travelling with us in Sikkim.',
     image: defaultImage,
   },
+  '/privacy': {
+    title: 'Privacy | Feels Like Om',
+    description: 'What happens to your email address and messages when you get in touch with Feels Like Om.',
+    image: defaultImage,
+  },
 };
 
 const escapeAttr = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

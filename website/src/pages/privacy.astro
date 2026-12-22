@@ -1,0 +1,102 @@
+---
+// Draft wording. It only describes what the website does today.
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Privacy | Feels Like Om</title>
+    <meta name="description" content="What happens to your email address and messages when you get in touch with Feels Like Om." />
+    <link rel="stylesheet" href="/type-system.css" />
+    <link rel="stylesheet" href="/paper.css" />
+  </head>
+  <body class="paper-page">
+    <header class="site-header">
+      <a class="brand" href="/">Feels Like Om</a>
+      <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <details class="nav-dropdown">
+          <summary>ABOUT</summary>
+          <div class="submenu">
+            <a href="/about/our-stories">Our stories</a>
+            <a href="/about/getting-to-sikkim">Getting to Sikkim</a>
+            <a href="/about/visa-and-permits">Visa and permits</a>
+            <a href="/about/life-on-sikkim-time">Life on Sikkim time</a>
+          </div>
+        </details>
+        <details class="nav-dropdown">
+          <summary>JOURNEYS</summary>
+          <div class="submenu">
+            <a href="/journeys/the-flagship">The Flagship</a>
+            <a href="/journeys/how-to-embrace-suffering">To Be Free</a>
+          </div>
+        </details>
+        <a href="/reflections">REFLECTIONS</a>
+        <a href="/contact">CONTACT</a>
+      </nav>
+    </header>
+
+    <main class="privacy">
+      <h1>Privacy</h1>
+      <h2>When you join the community</h2>
+      <p>We receive the email address you enter. We use it to share community updates and future journeys. The form is handled by Netlify, the company that hosts this website, and your address is stored there.</p>
+      <h2>When you message us</h2>
+      <p>If you contact us by WhatsApp, email or Instagram, your message goes through that service, and its own privacy policy applies.</p>
+      <h2>Your choice</h2>
+      <p>To ask what we hold about you, or to have your email address removed, write to <a href="mailto:info.feelslikeom@gmail.com">info.feelslikeom@gmail.com</a>.</p>
+    </main>
+    <script src="/mobile-nav.js" is:inline></script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing:border-box; }
+  body { margin:0; background:#f4efe5; color:#261d13; }
+
+  .site-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2rem;
+    padding:1.5rem 4%;
+    border-bottom:1px solid rgba(24,48,31,.12);
+    color:#18301f;
+  }
+  .brand { color:inherit; text-decoration:none; white-space:nowrap; }
+  .main-nav { display:flex; align-items:center; gap:1.5rem; letter-spacing:.08em; }
+  .main-nav>a,.main-nav summary { color:inherit; text-decoration:none; cursor:pointer; }
+  .main-nav .active { border-bottom:1px solid currentColor; }
+  .nav-dropdown { position:relative; }
+  .nav-dropdown summary { list-style:none; }
+  .nav-dropdown summary::-webkit-details-marker { display:none; }
+  .submenu {
+    position:absolute;
+    top:calc(100% + .65rem);
+    right:0;
+    width:max-content;
+    min-width:13rem;
+    padding:.7rem;
+    background:#fffaf1;
+    box-shadow:0 12px 30px rgba(8,20,12,.13);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-4px);
+    transition:opacity 160ms ease,visibility 160ms ease,transform 160ms ease;
+    z-index:5;
+  }
+  .submenu::before { content:""; position:absolute; top:-.75rem; left:0; right:0; height:.75rem; }
+  .submenu a { display:block; padding:.65rem .75rem; color:#18301f; text-decoration:none; letter-spacing:0; }
+  .submenu a:hover { background:rgba(24,48,31,.06); }
+  @media (hover:hover) and (pointer:fine) {
+    .nav-dropdown:hover .submenu { opacity:1; visibility:visible; transform:translateY(0); }
+  }
+
+  .privacy { box-sizing:border-box; width:min(720px,100%); margin:0 auto; padding:clamp(4.5rem,9vw,8rem) 1.25rem clamp(3rem,5vw,4.5rem); color:#18301f; }
+  .privacy h1 { margin:0 0 clamp(2rem,4vw,3rem); line-height:1; }
+  .privacy h2 { margin:2.25rem 0 .6rem; font-size:clamp(1.4rem,2vw,1.8rem)!important; line-height:1.2; }
+  .privacy p { margin:0; line-height:1.75; }
+  .privacy p a { color:inherit; text-underline-offset:.2em; overflow-wrap:anywhere; }
+</style>

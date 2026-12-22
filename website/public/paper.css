@@ -4,7 +4,7 @@
 
 /* Torn edges. A tear sits between two sections and is coloured like the one below it. */
 .tear { --tear:url('/paper/torn-cream.svg'); position:relative; z-index:3; height:0; pointer-events:none; }
-.tear::before,.site-community-footer::before {
+.tear::before,.site-footer::before {
   content:""; position:absolute; left:50%; width:max(100%,56rem); height:clamp(3.5rem,8vw,8.5rem);
   background:url('/paper/grain.png'),var(--tear) 0 0/100% 100% no-repeat;
   -webkit-mask:var(--tear) 0 0/100% 100% no-repeat; mask:var(--tear) 0 0/100% 100% no-repeat;
@@ -17,10 +17,10 @@
 /* Each tear overlaps its own colour by a few pixels, so its flat edge never shows as a hairline. */
 /* Hanging tears belong to the section above and fall over the photo below. */
 .tear-hang::before { top:-6px; bottom:auto; transform:translateX(-50%) scale(-1,-1); }
-.site-community-footer { --tear:url('/paper/torn-cream.svg'); overflow-x:clip!important; overflow-y:visible!important; }
-.site-community-footer::before { z-index:1; top:-6px; transform:translateX(-50%) scale(-1,-1); pointer-events:none; }
-.paper-ends-sand .site-community-footer { --tear:url('/paper/torn-sand.svg'); }
-.paper-ends-green .site-community-footer { --tear:url('/paper/torn-green.svg'); }
+.site-footer { --tear:url('/paper/torn-cream.svg'); overflow-x:clip; overflow-y:visible; }
+.site-footer::before { z-index:1; top:-6px; transform:translateX(-50%) scale(-1,-1); pointer-events:none; }
+.paper-ends-sand .site-footer { --tear:url('/paper/torn-sand.svg'); }
+.paper-ends-green .site-footer { --tear:url('/paper/torn-green.svg'); }
 .paper-page .hero:has(.hero-image) .hero-copy { padding-bottom:clamp(6.5rem,11vw,11rem); }
 
 /* Coloured sections stay put, so their torn edge never separates from them while they fade in. */
