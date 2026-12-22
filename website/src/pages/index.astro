@@ -8,9 +8,10 @@
     <title>Feels Like Om</title>
     <meta name="description" content="Community-led, place-based immersions in Sikkim for people seeking slowness, connection, reflection and a deeper relationship with land." />
     <link rel="stylesheet" href="/type-system.css" />
+    <link rel="stylesheet" href="/paper.css" />
   </head>
 
-  <body>
+  <body class="paper-ends-green">
     <header class="site-header">
       <a class="brand" href="/">Feels Like Om</a>
       <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -48,6 +49,34 @@
         <div class="scroll-cue" aria-hidden="true"><span class="scroll-label">SCROLL</span><span class="scroll-line"><span></span></span></div>
       </section>
 
+      <div class="place-scroll">
+        <section class="place" aria-label="Map: Sikkim, home to Yuksom, nestled between Nepal, Tibet and Bhutan">
+          <div class="place-map">
+            <picture>
+              <source media="(max-aspect-ratio:1/1)" srcset="/paper/map-tall.webp" width="1100" height="1543" />
+              <img src="/paper/map-wide.webp" alt="" width="2000" height="1420" loading="lazy" decoding="async" />
+            </picture>
+            <svg class="place-labels map-wide" viewBox="0 0 2000 1420" aria-hidden="true">
+              <text class="land" x="1000" y="291" font-size="62">Tibet</text>
+              <text class="land" x="452" y="855" font-size="62">Nepal</text>
+              <text class="land" x="1613" y="855" font-size="62">Bhutan</text>
+              <text class="land" x="1613" y="1219" font-size="62">India</text>
+              <text class="land" x="1226" y="1336" font-size="30">Bangladesh</text>
+              <text class="sikkim" x="1006" y="746" font-size="51">Sikkim</text>
+              <circle class="yuksom-dot" cx="926" cy="829" r="8" /><text class="yuksom" x="941" y="838" font-size="30">Yuksom</text>
+            </svg>
+            <svg class="place-labels map-tall" viewBox="0 0 1100 1543" aria-hidden="true">
+              <text class="land" x="550" y="316" font-size="66">Tibet</text>
+              <text class="land" x="208" y="982" font-size="66">Nepal</text>
+              <text class="land" x="914" y="947" font-size="66">Bhutan</text>
+              <text class="land" x="208" y="1438" font-size="66">India</text>
+              <text class="land" x="783" y="1462" font-size="34">Bangladesh</text>
+              <text class="sikkim" x="556" y="842" font-size="53">Sikkim</text>
+              <circle class="yuksom-dot" cx="479" cy="922" r="11" /><text class="yuksom" x="501" y="934" font-size="36">Yuksom</text>
+            </svg>
+          </div>
+        </section>
+        <div class="tear days-tear" aria-hidden="true"></div>
       <section class="days" aria-labelledby="days-heading">
         <h2 id="days-heading" class="reveal">What your days look like</h2>
         <div class="gallery">
@@ -128,6 +157,7 @@
         <img class="deco j-sprig" src="/paper/sprig.svg" alt="" width="420" height="520" loading="lazy" decoding="async" />
         <div class="torn torn-green" aria-hidden="true"></div>
       </section>
+      </div>
 
       <section class="for-you" aria-labelledby="for-you-heading">
         <div class="for-you-inner">
@@ -345,7 +375,7 @@
   @keyframes heroZoomMobile { from { transform:scale(1.035); } to { transform:scale(1.09); } }
 
   /* Days: one day in Yuksom, from pale morning to firelight */
-  main>.days,main>.people { animation:none!important; }
+  main>.people { animation:none!important; }
 
   .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
   .home-journeys,.for-you { position:relative; overflow:clip; }
@@ -399,6 +429,21 @@
   .torn-cream-2 { --tear:url('/paper/torn-cream-2.svg'); }
   .torn-green { --tear:url('/paper/torn-green.svg'); }
   .deco { position:absolute; max-width:none; height:auto; pointer-events:none; }
+  /* The map stays still while the next section slides over it. Body must not be its own scroller, or sticky stops working. */
+  :global(html body.paper-ends-green) { overflow-x:clip!important; }
+  .place-scroll { background:url('/paper/grain.png'); }
+  .place { position:sticky; top:0; z-index:0; height:100vh; height:100svh; margin-bottom:22svh; display:grid; place-items:center; background:#f4efe5 url('/paper/grain.png'); }
+  .place-map { position:relative; --ratio:1.408; width:min(94vw,calc((100svh - 4.5rem) * var(--ratio))); }
+  .place-map img { display:block; width:100%; height:auto; }
+  .place-labels { position:absolute; inset:0; width:100%; height:100%; text-anchor:middle; dominant-baseline:middle; font-family:Georgia,"Times New Roman",serif; fill:#18301f; }
+  .place-labels .land { letter-spacing:.06em; }
+  .place-labels .sikkim { fill:#fffaf1; font-weight:700; }
+  .place-labels .yuksom { fill:#fffaf1; text-anchor:start; dominant-baseline:auto; font-family:var(--font-body); font-weight:600; }
+  .place-labels .yuksom-dot { fill:#fffaf1; }
+  .map-tall { display:none; }
+  @media (max-aspect-ratio:1/1) { .place { height:min(100svh,calc(94vw / 0.713 + 7rem)); margin-bottom:12svh; } .place-map { --ratio:0.713; } .map-wide { display:none; } .map-tall { display:block; } }
+  .days-tear { filter:drop-shadow(0 -5px 9px rgba(24,48,31,.28)); }
+  .place-scroll>.days,.place-scroll>.home-journeys { z-index:4; }
   .days,.home-journeys,.people,.for-you { background-color:#f4efe5; }
   .days { background-image:url('/paper/grain.png'),linear-gradient(180deg,#f4efe5 0%,#f8ecd2 32%,#f6dfb8 58%,#f1c39b 80%,#e9ad92 100%); }
   .home-journeys,.people { background-image:url('/paper/grain.png'); }
