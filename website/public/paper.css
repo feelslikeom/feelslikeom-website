@@ -1,0 +1,47 @@
+/* Torn-paper collage look shared by every page. The homepage adds its own pieces and uses only the footer tear from here.
+   Loaded after type-system.css; !important is needed where that file or a page sets the same property. */
+.paper-page { background:#f4efe5 url('/paper/grain.png')!important; }
+
+/* Torn edges. A tear sits between two sections and is coloured like the one below it. */
+.tear { --tear:url('/paper/torn-cream.svg'); position:relative; z-index:3; height:0; pointer-events:none; }
+.tear::before,.site-footer::before {
+  content:""; position:absolute; left:50%; width:max(100%,56rem); height:clamp(3.5rem,8vw,8.5rem);
+  background:url('/paper/grain.png'),var(--tear) 0 0/100% 100% no-repeat;
+  -webkit-mask:var(--tear) 0 0/100% 100% no-repeat; mask:var(--tear) 0 0/100% 100% no-repeat;
+  clip-path:inset(0 0 3px); /* trims the pale lining at the flat edge */
+}
+.tear::before { bottom:-6px; transform:translateX(-50%); }
+.tear-green { --tear:url('/paper/torn-green.svg'); }
+.tear-sand { --tear:url('/paper/torn-sand.svg'); }
+.tear-alt { --tear:url('/paper/torn-cream-2.svg'); }
+/* Each tear overlaps its own colour by a few pixels, so its flat edge never shows as a hairline. */
+/* Hanging tears belong to the section above and fall over the photo below. */
+.tear-hang::before { top:-6px; bottom:auto; transform:translateX(-50%) scale(-1,-1); }
+.site-footer { --tear:url('/paper/torn-cream.svg'); overflow-x:clip; overflow-y:visible; }
+.site-footer::before { z-index:1; top:-6px; transform:translateX(-50%) scale(-1,-1); pointer-events:none; }
+.paper-ends-sand .site-footer { --tear:url('/paper/torn-sand.svg'); }
+.paper-ends-green .site-footer { --tear:url('/paper/torn-green.svg'); }
+.paper-page .hero:has(.hero-image) .hero-copy { padding-bottom:clamp(6.5rem,11vw,11rem); }
+
+/* Coloured sections stay put, so their torn edge never separates from them while they fade in. */
+.paper-page :is(.program-intro,.rhythm,.trek-wide-image,.trek-overview,.flagship-contribution,.faq,.faq-cta,.flight-section,.permit-section.alt) { animation:none!important; background-image:url('/paper/grain.png')!important; }
+
+/* Photographs look like hand-torn prints */
+.paper-page :is(.story-media,.accommodation-portrait,.accommodation-landscape,.image-stack>.image-placeholder,.trek-photo-placeholder,.program-image,.portrait-wrap,.journey-photo) {
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+  -webkit-mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat;
+}
+.paper-page .program-images::before,.paper-page .program-images::after { -webkit-mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; }
+.paper-page .portrait-wrap { padding:clamp(.45rem,.75vw,.7rem); background-color:#fffdf8!important; background-origin:content-box!important; background-clip:content-box,border-box; }
+.paper-page :is(.feature-card,.substack-card,.publication-card) { border:0!important; box-shadow:none!important; background:#fffdf8!important; -webkit-mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; }
+
+/* Paper scraps and leaves, tucked behind the text */
+.paper-page main { position:relative; isolation:isolate; overflow-x:clip; }
+.scrap,.leaf { position:absolute; z-index:-1; height:auto; max-width:none; pointer-events:none; }
+.scrap-top { top:1.25rem; }
+.paper-spot { position:relative; z-index:0; height:0; }
+.paper-peaks { position:relative; height:max(16rem,31vw); margin-top:-1rem; overflow:clip; pointer-events:none; }
+.paper-peaks .peaks { position:absolute; z-index:2; left:50%; bottom:min(-5vw,-1.5rem); width:max(100%,46rem); max-width:none; height:auto; transform:translateX(-50%); }
+.paper-peaks .sun { position:absolute; z-index:1; left:33.5%; top:max(1.5rem,1.8vw); width:max(7rem,14vw); height:auto; }
+@media (max-width:1000px) { .wide-only { display:none; } .scrap-top,.paper-spot .scrap { width:7.5rem!important; } .paper-spot .scrap { top:0!important; } }
+@media (max-width:760px) { .paper-peaks .sun { left:calc(50% - 7.65rem); } .scrap-top,.paper-spot .scrap { width:4rem!important; } .scrap-top { top:.6rem; } }
