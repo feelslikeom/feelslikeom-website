@@ -1,0 +1,64 @@
+---
+// Pop-up for "Join the waitlist" and "Register your interest". Uses the pop-up styles in public/site-footer.css.
+// Field names must match the journey-interest form in public/__forms.html.
+---
+<dialog class="community-dialog" aria-labelledby="journey-dialog-title" data-journey-dialog>
+  <button class="community-dialog-close" type="button" aria-label="Close" data-journey-close>×</button>
+  <h2 id="journey-dialog-title" data-journey-title>Register your interest</h2>
+  <p data-journey-line></p>
+  <form name="journey-interest" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="journey-interest" />
+    <input type="hidden" name="journey" />
+    <input type="hidden" name="list" />
+    <input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required autofocus />
+    <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Your email address" required />
+    <button type="submit">Send</button>
+  </form>
+  <p class="community-dialog-note" data-journey-note aria-live="polite"></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-journey-dialog]')!;
+  const form = dialog.querySelector('form')!;
+  const note = dialog.querySelector('[data-journey-note]')!;
+  const copy: Record<string, [string, (name: string) => string]> = {
+    waitlist: ['Join the waitlist', (name) => `We’ll write to you if a place opens on ${name}.`],
+    interest: ['Register your interest', (name) => `We’ll write to you when there is news about ${name}.`],
+  };
+  document.querySelectorAll<HTMLElement>('[data-journey-open]').forEach((button) => button.addEventListener('click', () => {
+    const list = button.dataset.journeyOpen!, name = button.dataset.journeyName!;
+    dialog.querySelector('[data-journey-title]')!.textContent = copy[list][0];
+    dialog.querySelector('[data-journey-line]')!.textContent = copy[list][1](name);
+    form.querySelector<HTMLInputElement>('[name="journey"]')!.value = name;
+    form.querySelector<HTMLInputElement>('[name="list"]')!.value = list;
+    note.textContent = '';
+    dialog.showModal();
+  }));
+  dialog.querySelector('[data-journey-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    note.textContent = '';
+    try {
+      const response = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+      });
+      if (!response.ok) throw new Error('Sending failed');
+      form.reset();
+      note.textContent = 'Thank you. We will be in touch.';
+    } catch (error) {
+      console.error(error);
+      note.textContent = 'We could not send this just now. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { journeys } from '../src/data/journeys.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const site = 'https://feelslikeomtravel.com';
@@ -35,11 +36,11 @@ const pages = {
     description: 'Explore Feels Like Om journeys in Sikkim, including field immersions, silent retreats and place-based experiences rooted in community and land.',
     image: defaultImage,
   },
-  '/journeys/the-flagship': {
-    title: 'The Flagship | Feels Like Om',
-    description: 'The Flagship — a small-group field immersion in West Sikkim with community learning, reflection and a 4D3N mountain trek.',
-    image: '/flagship-hero.jpg',
-  },
+  ...Object.fromEntries(journeys.map((journey) => [`/journeys/${journey.slug}`, {
+    title: `${journey.name} | Feels Like Om`,
+    description: journey.description,
+    image: journey.hero.src ?? defaultImage,
+  }])),
   '/reflections': {
     title: 'Reflections | Feels Like Om',
     description: 'Reflections from past Feels Like Om participants on Sikkim, community, stillness, relationships and what they discovered along the way.',

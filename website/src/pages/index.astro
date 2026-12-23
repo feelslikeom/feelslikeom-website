@@ -1,4 +1,6 @@
 ---
+import JourneyCards from '../components/JourneyCards.astro';
+
 // "Stories Spotlight" (Instagram posts) is hidden for now. Change false to true to bring it back.
 const showStoriesSpotlight = false;
 ---
@@ -54,50 +56,7 @@ const showStoriesSpotlight = false;
       <section class="home-journeys" aria-labelledby="home-journeys-heading">
         <div class="home-journeys-inner">
           <h2 id="home-journeys-heading" class="reveal">Our journeys</h2>
-          <div class="home-journeys-grid">
-            <article class="journey-tile reveal flagship-home-tile">
-              <div class="journey-tile-image flagship-carousel" aria-label="The Flagship photo preview">
-                <div class="flagship-carousel-images">
-                  <img class="is-active" src="/flagship-hero.jpg" alt="The Flagship journey in West Sikkim" />
-                  <img src="/flagship-about-1.jpg" alt="The Flagship journey photograph 1" />
-                  <img src="/flagship-about-2.jpg" alt="The Flagship journey photograph 2" />
-                  <img src="/flagship-about-3.jpg" alt="The Flagship journey photograph 3" />
-                  <img src="/flagship-about-4.jpg" alt="The Flagship journey photograph 4" />
-                  <img src="/flagship-about-5.jpg" alt="The Flagship journey photograph 5" />
-                </div>
-                <button class="flagship-carousel-arrow flagship-carousel-prev" type="button" aria-label="Previous Flagship image">‹</button>
-                <button class="flagship-carousel-arrow flagship-carousel-next" type="button" aria-label="Next Flagship image">›</button>
-                <div class="journey-dots flagship-carousel-dots" aria-label="Choose Flagship preview image">
-                  <button class="is-active" type="button" aria-label="Show Flagship image 1" data-slide="0"></button><button type="button" aria-label="Show Flagship image 2" data-slide="1"></button><button type="button" aria-label="Show Flagship image 3" data-slide="2"></button><button type="button" aria-label="Show Flagship image 4" data-slide="3"></button><button type="button" aria-label="Show Flagship image 5" data-slide="4"></button><button type="button" aria-label="Show Flagship image 6" data-slide="5"></button>
-                </div>
-              </div>
-              <div class="journey-tile-copy"><h3>The Flagship</h3><p>New dates coming soon</p><p class="journey-note">Field immersion &amp; overnight trek</p><a href="/journeys/the-flagship">See more</a></div>
-            </article>
-
-            <article class="journey-tile reveal">
-              <div class="journey-tile-image" aria-label="Feels Like Home">
-                <img src="/feels-like-home.jpg" alt="Feels Like Home journey in West Sikkim" />
-              </div>
-              <div class="journey-tile-copy">
-                <h3>Feels Like Home</h3>
-                <p>Next season’s dates coming soon</p>
-                <p class="journey-note">Contact us to hear first</p>
-                <p class="journey-message">Thank you for your support!</p>
-              </div>
-            </article>
-
-            <article class="journey-tile reveal">
-              <div class="journey-tile-image" aria-label="Way of the Yaks">
-                <img src="/yak.jpg" alt="Way of the Yaks journey in West Sikkim" />
-              </div>
-              <div class="journey-tile-copy">
-                <h3>Way of the Yaks</h3>
-                <p>Coming soon</p>
-                <p class="journey-note">A new journey in the making</p>
-                <p class="journey-message">Stay tuned for more info!</p>
-              </div>
-            </article>
-          </div>
+          <JourneyCards />
         </div>
         <img class="deco j-sky" src="/paper/scrap-sky.webp" alt="" width="760" height="760" loading="lazy" decoding="async" />
         <img class="deco j-fern" src="/paper/fern-line.svg" alt="" width="560" height="620" loading="lazy" decoding="async" />
@@ -218,26 +177,6 @@ const showStoriesSpotlight = false;
         const observer = new IntersectionObserver((entries, obs) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } }); }, { threshold:0.15 });
         revealItems.forEach((item) => observer.observe(item));
       }
-
-      const setupJourneyCarousel = (selector) => {
-        const carousel = document.querySelector(selector);
-        if (!carousel) return;
-        const slides = Array.from(carousel.querySelectorAll('.flagship-carousel-images img'));
-        const dots = Array.from(carousel.querySelectorAll('.flagship-carousel-dots button'));
-        const prev = carousel.querySelector('.flagship-carousel-prev');
-        const next = carousel.querySelector('.flagship-carousel-next');
-        let currentSlide = 0;
-        const showSlide = (index) => {
-          if (!slides.length) return;
-          currentSlide = (index + slides.length) % slides.length;
-          slides.forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === currentSlide));
-          dots.forEach((dot, dotIndex) => dot.classList.toggle('is-active', dotIndex === currentSlide));
-        };
-        dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
-        prev?.addEventListener('click', () => showSlide(currentSlide - 1));
-        next?.addEventListener('click', () => showSlide(currentSlide + 1));
-      };
-      setupJourneyCarousel('.flagship-carousel');
     </script>
       <script src="/mobile-nav.js" is:inline></script>
   </body>
@@ -290,30 +229,6 @@ const showStoriesSpotlight = false;
   .for-you-item { padding-top:1.5rem; border-top:1px solid rgba(244,239,229,.28); }
   .for-you-item h3 { margin:0 0 .85rem; font-size:clamp(1.4rem,2vw,1.85rem)!important; line-height:1.18; }
   .for-you-item p { margin:0; line-height:1.7; }
-  .home-journeys-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(4rem,7vw,7rem) clamp(2rem,5vw,4rem); width:min(1180px,100%); margin:0 auto; }
-  .journey-tile { min-width:0; }
-  .journey-tile-image { position:relative; display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:1.35rem; color:rgba(24,48,31,.5); text-decoration:none; background:linear-gradient(145deg,rgba(24,48,31,.13),rgba(24,48,31,.035)); border:1px solid rgba(24,48,31,.1); }
-  .journey-tile-image>img { width:100%; height:100%; display:block; object-fit:cover; transition:transform 900ms cubic-bezier(.22,.61,.36,1); }
-  .journey-tile:hover .journey-tile-image>img { transform:scale(1.025); }
-  .journey-tile-image>span:first-child { font-family:var(--font-body); font-size:.8rem; letter-spacing:.04em; }
-  .flagship-carousel-images { position:absolute; inset:0; }
-  .flagship-carousel-images img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 320ms ease; }
-  .flagship-carousel-images img.is-active { opacity:1; }
-  .flagship-carousel-arrow { position:absolute; top:50%; z-index:4; width:3rem; height:3rem; border:0; border-radius:50%; background:rgba(244,239,229,.96); color:#18301f; font-family:Georgia,serif; font-size:2rem; line-height:1; box-shadow:0 3px 12px rgba(0,0,0,.2); cursor:pointer; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; }
-  .flagship-carousel-prev { left:1rem; } .flagship-carousel-next { right:1rem; }
-  .flagship-carousel-arrow:hover { background:#fff; }
-  .flagship-carousel-arrow:focus-visible { outline:2px solid #18301f; outline-offset:3px; }
-  .journey-dots { position:absolute; left:50%; bottom:1.25rem; transform:translateX(-50%); display:flex; gap:.45rem; align-items:center; z-index:3; }
-  .journey-dots i,.flagship-carousel-dots button { display:block; width:7px; height:7px; padding:0; border-radius:50%; border:1px solid rgba(24,48,31,.72); background:transparent; }
-  .journey-dots i:first-child,.flagship-carousel-dots button.is-active { background:#18301f; }
-  .flagship-carousel-dots button { cursor:pointer; }
-  .flagship-carousel-dots button:focus-visible { outline:2px solid #f4efe5; outline-offset:3px; }
-  .journey-tile-copy { padding:1.15rem .35rem 0; }
-  .journey-tile-copy h3 { margin:0 0 .45rem; font-size:clamp(1.65rem,2.3vw,2.35rem); font-weight:400; line-height:1.08; }
-  .journey-tile-copy p { margin:.1rem 0; line-height:1.45; }
-  .journey-note { font-style:italic; opacity:.72; }
-  .journey-tile-copy>a { display:inline-block; margin-top:.75rem; color:inherit; font-family:var(--font-display); font-size:var(--type-cta); text-underline-offset:.3rem; }
-  .journey-message { margin-top:.75rem!important; font-family:var(--font-display); font-size:var(--type-cta); }
   .reflections { position:relative; isolation:isolate; overflow:hidden; padding:clamp(5rem,9vw,8rem) 4% clamp(5.5rem,10vw,9rem); color:#f4efe5; background:#18301f; }
   .reflections::before { content:""; position:absolute; inset:0; z-index:-2; background:url('/hero-river.JPG') center 58%/cover no-repeat; filter:none; transform:scale(1.03); }
   .reflections::after { content:""; position:absolute; inset:0; z-index:-1; background:rgba(24,48,31,.68); }
@@ -356,11 +271,6 @@ const showStoriesSpotlight = false;
     .for-you { padding:4.5rem 1.25rem 5rem; }
     .for-you-grid { grid-template-columns:1fr; gap:2.25rem; }
     .home-journeys h2,.for-you h2,.reflections h2 { font-size:clamp(2.2rem,10vw,3.4rem); margin-bottom:2.5rem; }
-    .home-journeys-grid { grid-template-columns:1fr; gap:3.75rem; }
-    .journey-tile-image { border-radius:1.15rem; }
-    .journey-tile-copy { padding-top:1rem; }
-    .flagship-carousel-arrow { width:2.65rem; height:2.65rem; font-size:1.7rem; }
-    .flagship-carousel-prev { left:.75rem; } .flagship-carousel-next { right:.75rem; }
     .reflections { padding:4.25rem 1.25rem 5rem; }
   }
   @keyframes heroZoomMobile { from { transform:scale(1.035); } to { transform:scale(1.09); } }
@@ -371,12 +281,7 @@ const showStoriesSpotlight = false;
   .hero .scroll-cue { bottom:clamp(3.25rem,7.5vw,7rem); }
   .home-journeys,.for-you { position:relative; overflow:clip; }
   .home-journeys { padding-top:clamp(2rem,4vw,3.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
-  .home-journeys .journey-tile-image { aspect-ratio:4/3; }
   .for-you { padding-top:clamp(3rem,5vw,4.5rem); padding-bottom:clamp(7rem,13vw,12rem); }
-  .journey-tile:nth-child(1) { --logo:#05a478; } .journey-tile:nth-child(2) { --logo:#007ba7; } .journey-tile:nth-child(3) { --logo:#ef7d00; }
-  .journey-tile-copy h3 { display:inline; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
-  .journey-tile:hover h3 { background-size:100% 3px; }
-  .journey-tile-copy h3+p { margin-top:.85rem; }
   .people-inner { position:relative; }
 
   .people { position:relative; z-index:2; display:flow-root; background:#f4efe5; padding:clamp(3.5rem,7vw,6rem) 0 0; overflow-x:clip; }
@@ -384,10 +289,6 @@ const showStoriesSpotlight = false;
   .story-link:hover { text-decoration-color:#ef7d00; text-decoration-thickness:3px; }
 
 
-  @media (min-width:761px) {
-    .journey-tile:nth-child(2) { margin-top:clamp(4rem,10vw,9rem); }
-    .journey-tile:nth-child(3) { margin-top:clamp(-9rem,-10vw,-4rem); }
-  }
   @media (max-width:760px) {
     .home-journeys,.for-you { padding-bottom:8rem; }
   }
@@ -446,7 +347,6 @@ const showStoriesSpotlight = false;
   .peaks { position:absolute; z-index:2; left:50%; bottom:min(-6vw,-1.5rem); width:max(100%,46rem); max-width:none; height:auto; transform:translateX(-50%); }
   .sun { z-index:1; left:33.5%; top:17%; width:max(7rem,15vw); }
   .print { background:#fffdf8; padding:clamp(.45rem,.75vw,.7rem); -webkit-mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; }
-  .home-journeys .journey-tile-image { border:0; border-radius:0; box-shadow:none; -webkit-mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; }
   .home-journeys-inner,.for-you-inner,.people-inner { position:relative; z-index:2; }
   .j-sky { z-index:0; right:-7%; bottom:12%; width:clamp(17rem,33vw,34rem); }
   .j-fern { z-index:1; right:23%; bottom:9%; width:clamp(12rem,23vw,24rem); opacity:.55; }

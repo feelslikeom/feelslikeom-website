@@ -1,0 +1,87 @@
+---
+// One journey card. Several photos become a small carousel.
+import { statuses, mark } from '../data/journeys.js';
+import JourneyButton from './JourneyButton.astro';
+const { journey, heading: Heading = 'h3' } = Astro.props;
+const { photos, note } = journey.card;
+const status = statuses[journey.status];
+const url = `/journeys/${journey.slug}`;
+---
+<article class:list={['journey-tile', { 'flagship-home-tile': photos.length > 1 }]}>
+  <div class:list={['journey-tile-image', { 'flagship-carousel': photos.length > 1 }]}>
+    {photos.length > 1 ? (
+      <Fragment>
+        <div class="flagship-carousel-images">
+          {photos.map((photo, i) => <img class:list={[{ 'is-active': i === 0 }]} src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />)}
+        </div>
+        <button class="flagship-carousel-arrow flagship-carousel-prev" type="button" aria-label={`Previous photo of ${journey.name}`}>‹</button>
+        <button class="flagship-carousel-arrow flagship-carousel-next" type="button" aria-label={`Next photo of ${journey.name}`}>›</button>
+        <div class="flagship-carousel-dots">
+          {photos.map((_, i) => <button class:list={[{ 'is-active': i === 0 }]} type="button" aria-label={`Show photo ${i + 1} of ${journey.name}`}></button>)}
+        </div>
+      </Fragment>
+    ) : photos[0].src
+      ? <img class="journey-tile-photo" src={photos[0].src} alt={photos[0].alt} loading="lazy" decoding="async" />
+      : <div class="journey-tile-empty"><span set:html={mark(photos[0].alt)} /></div>}
+    <span class:list={['journey-tag', `is-${journey.status}`]}>{status.tag}</span>
+  </div>
+  <div class="journey-tile-copy">
+    <Heading class="journey-tile-name"><a href={url}>{journey.name}</a></Heading>
+    <p class="journey-question">{journey.question}</p>
+    <p class="journey-note" set:html={mark(note)} />
+    <div class="journey-tile-actions">
+      <JourneyButton journey={journey} class="quiet" />
+      <a class="journey-tile-more" href={url} aria-label={`See more about ${journey.name}`}>See more</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .journey-tile { min-width:0; }
+  .journey-tile-image { position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; -webkit-mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-wide.svg') 0 0/100% 100% no-repeat; }
+  .journey-tile-photo { width:100%; height:100%; display:block; object-fit:cover; transition:transform 900ms cubic-bezier(.22,.61,.36,1); }
+  .journey-tile:hover .journey-tile-photo { transform:scale(1.025); }
+  .journey-tile-empty { display:flex; align-items:center; justify-content:center; height:100%; background:#eaddc3 url('/paper/peaks.webp') 50% 100%/auto 62% no-repeat; }
+  .journey-tile-empty span { margin-bottom:42%; font-family:var(--font-body); color:#18301f; }
+  .journey-tag { position:absolute; z-index:4; top:1.4rem; left:1.5rem; }
+  .flagship-carousel-images { position:absolute; inset:0; }
+  .flagship-carousel-images img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 320ms ease; }
+  .flagship-carousel-images img.is-active { opacity:1; }
+  .flagship-carousel-arrow { position:absolute; top:50%; z-index:4; width:3rem; height:3rem; padding:0; border:0; border-radius:50%; background:rgba(244,239,229,.96); color:#18301f; font-family:Georgia,serif; font-size:2rem; line-height:1; box-shadow:0 3px 12px rgba(0,0,0,.2); cursor:pointer; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; }
+  .flagship-carousel-prev { left:1rem; } .flagship-carousel-next { right:1rem; }
+  .flagship-carousel-arrow:hover { background:#fff; }
+  .flagship-carousel-arrow:focus-visible { outline:2px solid #18301f; outline-offset:3px; }
+  .flagship-carousel-dots { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; z-index:3; }
+  .flagship-carousel-dots button { display:block; cursor:pointer; }
+  .flagship-carousel-dots button:focus-visible { outline:2px solid #f4efe5; outline-offset:3px; }
+  .journey-tile-copy { padding:1.15rem .35rem 0; }
+  .journey-tile-name { margin:0; font-size:clamp(1.65rem,2.3vw,2.35rem)!important; font-weight:400; line-height:1.2; }
+  .journey-tile-name a { color:inherit; text-decoration:none; padding-bottom:.12em; background:linear-gradient(var(--logo),var(--logo)) 0 100%/2.2rem 3px no-repeat; transition:background-size 500ms cubic-bezier(.22,.61,.36,1); }
+  .journey-tile:hover .journey-tile-name a { background-size:100% 3px; }
+  .journey-tile-name a:focus-visible,.journey-tile-more:focus-visible { outline:2px solid #007ba7; outline-offset:4px; }
+  .journey-question { margin:.95rem 0 0; font-family:var(--font-display)!important; font-size:clamp(1.12rem,1.4vw,1.3rem)!important; line-height:1.4; }
+  .journey-note { margin:.35rem 0 0; line-height:1.5; }
+  .journey-tile-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.35rem; margin-top:1.1rem; }
+  .journey-tile-more { padding:.5rem 0; color:inherit; font-family:var(--font-body); text-underline-offset:.3rem; }
+  @media (max-width:760px) {
+    .journey-tile-copy { padding-top:1rem; }
+    .flagship-carousel-arrow { width:2.75rem; height:2.75rem; font-size:1.7rem; }
+    .flagship-carousel-prev { left:.75rem; } .flagship-carousel-next { right:.75rem; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.flagship-carousel').forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll('.flagship-carousel-images img')];
+    const dots = [...carousel.querySelectorAll('.flagship-carousel-dots button')];
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+    };
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    carousel.querySelector('.flagship-carousel-prev')?.addEventListener('click', () => show(current - 1));
+    carousel.querySelector('.flagship-carousel-next')?.addEventListener('click', () => show(current + 1));
+  });
+</script>

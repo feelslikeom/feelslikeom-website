@@ -1,4 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
+import { journeys } from './data/journeys.js';
+
+const journeyMenu = journeys.map((journey) => `<a href="/journeys/${journey.slug}">${journey.name}</a>`).join('');
 
 const whatsappMessage = "Hello. I'm interested in the...";
 const whatsappLink = `https://wa.me/6581381356?text=${encodeURIComponent(whatsappMessage).replaceAll("'", '%27')}`;
@@ -112,6 +115,8 @@ export const onRequest = defineMiddleware(async (_context, next) => {
   if (!contentType.includes('text/html')) return response;
 
   let html = await response.text();
+  // Every page's JOURNEYS menu lists the journeys in src/data/journeys.js
+  html = html.replace(/(JOURNEYS<\/summary>\s*<div class="submenu"[^>]*>)[\s\S]*?(<\/div>)/, `$1${journeyMenu}$2`);
   if (!html.includes('data-site-footer')) {
     html = html.replace(
       '</head>',

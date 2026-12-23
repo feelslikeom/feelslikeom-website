@@ -1,0 +1,23 @@
+---
+// The main button. Its words and what it does come from the journey's status.
+import { statuses, callLink } from '../data/journeys.js';
+const { journey, class: className = '' } = Astro.props;
+const status = statuses[journey.status];
+---
+{status.action === 'call'
+  ? <a class:list={['journey-button', className]} href={callLink(journey)} target="_blank" rel="noopener noreferrer">{status.button}</a>
+  : <button class:list={['journey-button', className]} type="button" aria-haspopup="dialog" data-journey-open={status.action} data-journey-name={journey.name}>{status.button}</button>}
+
+<style is:global>
+  .journey-button { display:inline-block; box-sizing:border-box; padding:.95rem 1.5rem; border:1px solid #18301f; border-radius:999px; background:#18301f; color:#f4efe5; font-family:var(--font-body); font-size:1rem; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; transition:background-color 180ms ease,color 180ms ease; }
+  .journey-button:hover { background:#28492f; }
+  .journey-button.on-dark { border-color:#f4efe5; background:#f4efe5; color:#18301f; }
+  .journey-button.on-dark:hover { background:#fffdf8; }
+  .journey-button.quiet { padding:.7rem 1.15rem; background:transparent; color:#18301f; }
+  .journey-button.quiet:hover { background:#18301f; color:#f4efe5; }
+  .journey-button:focus-visible { outline:2px solid #007ba7; outline-offset:3px; }
+  .journey-tag { display:inline-block; padding:.28rem .7rem; border-radius:999px; background:#c2452d; color:#fffaf1; font-family:var(--font-body); font-size:.78rem; font-weight:600; line-height:1.3; letter-spacing:.04em; }
+  .journey-tag.is-open { background:#18301f; }
+  .journey-tag.is-full { background:#5c5545; }
+  .to-fill { background:rgba(221,160,52,.34); color:inherit; border-radius:2px; padding:0 .12em; }
+</style>

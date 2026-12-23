@@ -27,7 +27,9 @@ If editing a page has no visible effect, search `website/public/` for the text.
 - `public/type-system.css` sets the shared fonts and sizes, mostly with `!important`.
 - `public/mobile-nav.js` runs on desktop too. It loads most of the other stylesheets, and it adds, renames and removes some page content and navigation links.
 
-The Flagship page is the exception: its itinerary, pricing and deposit terms, and section labels are all in `src/pages/journeys/the-flagship.astro`. Edit them there. Its navigation menu is still adjusted by `mobile-nav.js`.
+## Journeys
+
+`src/data/journeys.js` holds every journey. It fills the pages (`src/pages/journeys/[slug].astro`), the cards on the homepage and Journeys page (`src/components/JourneyCard.astro`), and the JOURNEYS menu. A journey's `status` (`open`, `full` or `new`) sets its tag and button. Text in `[brackets]` is waiting for details and shows on the page. Never call the land "it" in any text. A new journey also needs a line in `public/sitemap.xml`.
 
 ## Adding, renaming or removing a page
 

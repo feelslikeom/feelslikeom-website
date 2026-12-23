@@ -1,0 +1,445 @@
+---
+// One template for every journey page. All words, facts and photos come from src/data/journeys.js.
+import { journeys, statuses, supportsFor, sgd, usd, mark } from '../../data/journeys.js';
+import JourneyButton from '../../components/JourneyButton.astro';
+import JourneyDialog from '../../components/JourneyDialog.astro';
+
+export const getStaticPaths = () => journeys.map((journey) => ({ params: { slug: journey.slug }, props: { journey } }));
+
+const { journey } = Astro.props;
+const { facts, trail, home, contribution, words } = journey;
+const status = statuses[journey.status];
+const total = facts.days ? facts.days.village + facts.days.mountain : null;
+
+// Day numbers run on from one chapter to the next. Without a day count, days show as [Day].
+let day = 0;
+const chapters = journey.chapters.map((chapter) => {
+  const days = chapter.days.map((item) => ({ ...item, number: total ? ++day : null }));
+  const range = total ? `Days ${days[0].number}–${days.at(-1).number}` : '[Days]';
+  return { ...chapter, days, range };
+});
+const tabs = [
+  { id: 'supports', label: 'What you support', items: supportsFor(journey) },
+  { id: 'included', label: 'What’s included', items: contribution.included },
+  { id: 'excluded', label: 'What’s not included', items: contribution.excluded },
+];
+const sections = [
+  ['heart', 'The heart'], ['for-you', 'Is this for you?'], ['itinerary', 'Your days'], ['people', 'Who you’ll learn from'], ['accommodation', 'Home and food'],
+  ...(trail ? [['trek', 'The trail']] : []), ['details', 'Your contribution'], ['faq', 'Questions'],
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{journey.name} | Feels Like Om</title>
+    <meta name="description" content={journey.description} />
+    <link rel="stylesheet" href="/type-system.css" />
+    <link rel="stylesheet" href="/paper.css" />
+  </head>
+  <body class="paper-page paper-ends-green journey-page">
+    <header class="site-header">
+      <a class="brand" href="/">Feels Like Om</a>
+      <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <details class="nav-dropdown"><summary>ABOUT</summary><div class="submenu"><a href="/about/our-stories">Our stories</a></div></details>
+        <details class="nav-dropdown"><summary class="active">JOURNEYS</summary><div class="submenu"></div></details>
+        <a href="/reflections">REFLECTIONS</a>
+        <a href="/contact">CONTACT</a>
+      </nav>
+    </header>
+
+    <nav class="section-nav" aria-label="On this page">
+      {sections.map(([id, label]) => <a href={`#${id}`}><span class="section-nav-dot" aria-hidden="true"></span><span class="section-nav-label">{label}</span></a>)}
+    </nav>
+
+    <main>
+      <!-- 1. Opening: the photo stays clear of text, the name sits on the paper below -->
+      <div class:list={['opening', { 'opening-empty': !journey.hero.src }]}>
+        {journey.hero.src
+          ? <img src={journey.hero.src} alt={journey.hero.alt} style={`object-position:${journey.hero.position}`} />
+          : <p set:html={mark(journey.hero.alt)} />}
+      </div>
+      <div class="tear tear-cream" aria-hidden="true"></div>
+      <section class="opening-copy">
+        <div class="wrap">
+          <div>
+            <span class:list={['journey-tag', `is-${journey.status}`]}>{status.tag}</span>
+            <h1>{journey.name}</h1>
+          </div>
+          <div>
+            <p class="opening-subtitle" set:html={mark(journey.subtitle)} />
+            <JourneyButton journey={journey} />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Key facts -->
+      <section class="facts" aria-label="Key facts">
+        <dl class="wrap">
+          <div><dt>Days</dt><dd set:html={mark(total ? `${total} days` : '[Number of days]')} /></div>
+          <div><dt>Village and mountain</dt><dd set:html={mark(total ? `${facts.days.village} in the village, ${facts.days.mountain} in the mountains` : '[Village and mountain split]')} /></div>
+          <div><dt>Group size</dt><dd set:html={mark(facts.group)} /></div>
+          <div><dt>Effort</dt><dd set:html={mark(facts.effort)} /></div>
+          <div><dt>Price</dt><dd><Fragment set:html={mark(facts.price ? `From ${sgd(facts.price)}` : sgd())} /><br /><Fragment set:html={mark(usd(facts.price))} /></dd></div>
+          <div><dt>Dates</dt><dd set:html={mark(facts.dates)} /></div>
+        </dl>
+      </section>
+
+      <!-- 3. The heart of it -->
+      <div class="tear tear-green" aria-hidden="true"></div>
+      <section id="heart" class="heart">
+        <div class="wrap">
+          <h2>{journey.question}</h2>
+          <p set:html={mark(journey.heart)} />
+        </div>
+      </section>
+
+      <!-- 4. Is this for you? -->
+      <div class="tear tear-cream" aria-hidden="true"></div>
+      <section id="for-you" class="for-you">
+        <div class="wrap">
+          <h2>Is this for you?</h2>
+          <div>
+            <p class="for-you-lead">You may feel at home here if…</p>
+            <ul>{journey.forYou.map((line) => <li set:html={mark(line)} />)}</ul>
+            <p class="honest"><strong>To be honest:</strong> <Fragment set:html={mark(journey.honest)} /></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Your days -->
+      <div class="tear tear-sand" aria-hidden="true"></div>
+      <section id="itinerary" class="days">
+        <div class="wrap">
+          <h2>Your days</h2>
+          {journey.daysNote && <p class="days-note">{journey.daysNote}</p>}
+          <ol class="day-bar" aria-hidden="true">
+            {chapters.map((chapter) => <li class={`is-${chapter.place}`} style={`flex-grow:${chapter.days.length}`}>{chapter.days.map((item) => <span>{item.number}</span>)}</li>)}
+          </ol>
+          <p class="day-key" aria-hidden="true"><span class="is-village">Village</span>{trail && <span class="is-mountain">Mountains</span>}</p>
+          <div class="chapters">
+            {chapters.map((chapter) => (
+              <div class={`chapter is-${chapter.place}`}>
+                <p class="chapter-range" set:html={mark(chapter.range)} />
+                <h3 set:html={mark(chapter.title)} />
+                <p set:html={mark(chapter.summary)} />
+                {chapter.days.map((item) => (
+                  <details>
+                    <summary><span class="day-number" set:html={mark(item.number ? `Day ${item.number}` : '[Day]')} /><span set:html={mark(item.title)} /></summary>
+                    <ul>{item.items.map((line) => <li set:html={mark(line)} />)}</ul>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Who you'll learn from -->
+      <div class="tear tear-cream" aria-hidden="true"></div>
+      <section id="people" class="people">
+        <div class="wrap">
+          <h2>Who you’ll learn from</h2>
+          <p class="section-lead" set:html={mark(journey.peopleIntro)} />
+          <div class="portraits">
+            {journey.people.map((person) => (
+              <article>
+                <div class="print portrait">{person.photo ? <img src={person.photo} alt={person.alt} loading="lazy" decoding="async" /> : <span class="missing" set:html={mark('[Portrait]')} />}</div>
+                <h3 set:html={mark(person.name)} />
+                <p class="role" set:html={mark(person.role)} />
+                <p set:html={mark(person.teaches)} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Home and food -->
+      <section id="accommodation" class="home">
+        <div class="wrap">
+          <h2>Home and food</h2>
+          <div class="home-photos">
+            {home.photos.map((photo) => <div class="print">{photo.src ? <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /> : <span class="missing" set:html={mark(photo.alt)} />}</div>)}
+          </div>
+          <div class="home-copy">
+            <div><h3 set:html={mark(home.heading)} />{home.text.map((text) => <p set:html={mark(text)} />)}</div>
+            <div><h3>{home.foodHeading}</h3>{home.food.map((text) => <p set:html={mark(text)} />)}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. The trail -->
+      {trail && (
+        <Fragment>
+          <div class="tear tear-green" aria-hidden="true"></div>
+          <section id="trek" class="trail">
+            <div class="wrap">
+              <h2>The trail</h2>
+              <p class="section-lead" set:html={mark(trail.intro)} />
+              {trail.stories && <div class="trail-stories">{trail.stories.map((story) => <div><h3 set:html={mark(story.title)} /><p set:html={mark(story.text)} /></div>)}</div>}
+              <dl>{trail.facts.map((fact) => <div><dt>{fact.label}</dt><dd set:html={mark(fact.value)} /></div>)}</dl>
+              {trail.chart && (
+                <div class="trail-chart"><img src={trail.chart.src} alt={trail.chart.alt} loading="lazy" decoding="async" /></div>
+              )}
+              {trail.photos.length > 0 && <div class="trail-photos">{trail.photos.map((photo) => <div class="print wide"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></div>)}</div>}
+            </div>
+          </section>
+          <div class="tear tear-cream" aria-hidden="true"></div>
+        </Fragment>
+      )}
+
+      <!-- 9. Guest words -->
+      <section class="words" aria-label="Guest words">
+        <figure class="wrap">
+          <blockquote>“<Fragment set:html={mark(words.quote)} />”</blockquote>
+          <figcaption><Fragment set:html={mark(words.name)} />{words.note && <Fragment> <Fragment set:html={mark(words.note)} /></Fragment>}</figcaption>
+        </figure>
+      </section>
+
+      <!-- 10. Your contribution -->
+      <div class="tear tear-sand" aria-hidden="true"></div>
+      <section id="details" class="contribution">
+        <div class="wrap">
+          <h2>Your contribution</h2>
+          <div class="contribution-grid">
+            <div class="prices">
+              {contribution.prices.map((price) => <p class="price"><span class="amount" set:html={mark(sgd(price))} /><span class="amount second" set:html={mark(usd(price))} /><span class="per">{price.label}</span></p>)}
+            </div>
+            <dl>
+              <div><dt>Deposit</dt><dd set:html={mark(contribution.deposit)} /></div>
+              <div><dt>Payment plan</dt><dd set:html={mark(contribution.plan)} /></div>
+            </dl>
+          </div>
+          <p class="contribution-intro" set:html={mark(contribution.intro)} />
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Your contribution">
+              {tabs.map((tab, i) => <button id={`tab-${tab.id}`} type="button" role="tab" aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tab.label}</button>)}
+            </div>
+            {tabs.map((tab) => (
+              <div id={`panel-${tab.id}`} class={`tab-panel panel-${tab.id}`} role="tabpanel" aria-labelledby={`tab-${tab.id}`} tabindex="0">
+                <ul>{tab.items.map((item) => typeof item === 'string' ? <li set:html={mark(item)} /> : <li><strong>{item.title}</strong> {item.text}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Questions -->
+      <div class="tear tear-cream" aria-hidden="true"></div>
+      <section id="faq" class="questions">
+        <div class="wrap">
+          <h2>Questions</h2>
+          <div>
+            {journey.questions.map((item) => (
+              <details>
+                <summary set:html={mark(item.q)} />
+                {item.a.map((text) => <p set:html={mark(text)} />)}
+                {item.link && <p><a href={item.link.href}>{item.link.text}</a></p>}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Closing -->
+      <section class="closing">
+        <div class="wrap">
+          <h2>Pheri bhetum</h2>
+          <p>May we meet again.</p>
+          <JourneyButton journey={journey} />
+        </div>
+        <img class="closing-sun" src="/paper/scrap-ochre.webp" alt="" width="760" height="620" loading="lazy" decoding="async" />
+        <img class="closing-peaks" src="/paper/peaks.webp" alt="" width="1600" height="565" loading="lazy" decoding="async" />
+      </section>
+      <div class="tear tear-green" aria-hidden="true"></div>
+    </main>
+    <JourneyDialog />
+
+    <script>
+      // Side dots appear once the opening photo has scrolled away
+      const nav = document.querySelector('.section-nav')!;
+      new IntersectionObserver(([entry]) => nav.classList.toggle('is-visible', !entry.isIntersecting)).observe(document.querySelector('.opening')!);
+
+      const tabs = document.querySelector('[data-tabs]')!;
+      const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const select = (index: number, focus = false) => buttons.forEach((button, i) => {
+        button.setAttribute('aria-selected', String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+        document.getElementById(button.getAttribute('aria-controls')!)!.hidden = i !== index;
+        if (focus && i === index) button.focus();
+      });
+      buttons.forEach((button, i) => {
+        button.addEventListener('click', () => select(i));
+        button.addEventListener('keydown', (event) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+          if (step) { event.preventDefault(); select((i + step + buttons.length) % buttons.length, true); }
+        });
+      });
+      select(0);
+    </script>
+    <script src="/mobile-nav.js" is:inline></script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing:border-box; }
+  :global(html) { scroll-behavior:smooth; }
+  body { margin:0; color:#18301f; }
+  p,li,dd { line-height:1.65; }
+  h1,h2,h3 { margin:0; font-weight:400; line-height:1.1; text-wrap:balance; }
+
+  .site-header { position:absolute; top:0; left:0; right:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:2rem; padding:1.5rem 4%; color:#fff; }
+  .main-nav { display:flex; align-items:center; gap:1.5rem; letter-spacing:.08em; }
+  .main-nav>a,.main-nav summary { color:inherit; text-decoration:none; cursor:pointer; }
+  .main-nav .active { border-bottom:1px solid currentColor; }
+  .nav-dropdown { position:relative; }
+  .nav-dropdown summary { list-style:none; }
+  .submenu { position:absolute; top:calc(100% + .65rem); right:0; min-width:13rem; width:max-content; padding:.7rem; background:rgba(244,239,229,.98); box-shadow:0 12px 30px rgba(8,20,12,.14); opacity:0; visibility:hidden; z-index:10; }
+
+  .section-nav { position:fixed; top:50%; right:1.15rem; z-index:20; width:42px; padding:.4rem .25rem; display:grid; gap:.1rem; transform:translateY(-50%); overflow:hidden; opacity:0; visibility:hidden; pointer-events:none; border-radius:4px; transition:width 240ms ease,opacity 220ms ease,visibility 220ms ease,background-color 220ms ease; }
+  .section-nav.is-visible { opacity:1; visibility:visible; pointer-events:auto; }
+  .section-nav:hover,.section-nav:focus-within { width:210px; background:rgba(244,239,229,.96); }
+  .section-nav a { min-height:36px; display:flex; align-items:center; justify-content:flex-end; gap:.75rem; padding:.35rem .3rem; color:#18301f; text-decoration:none; white-space:nowrap; }
+  .section-nav-dot { order:2; flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#18301f; box-shadow:0 0 0 2px rgba(244,239,229,.7); }
+  .section-nav-label { order:1; opacity:0; font-family:var(--font-body); font-size:.82rem; transition:opacity 180ms ease; }
+  .section-nav:hover .section-nav-label,.section-nav:focus-within .section-nav-label { opacity:1; }
+  @media (max-width:1100px) { .section-nav { display:none; } }
+
+  main>section { position:relative; animation:none!important; }
+  main>section { padding:clamp(4.5rem,8vw,7rem) 5%; }
+  /* Room at the bottom of a section for the torn edge of the next one */
+  main>section:has(+.tear) { padding-bottom:calc(clamp(3.5rem,8vw,8.5rem) + clamp(2.5rem,4vw,4rem)); }
+  main>section:is(.tear + section) { padding-top:clamp(2.5rem,4vw,4rem); }
+  .wrap { width:min(1120px,100%); margin:0 auto; }
+  h2 { font-size:clamp(2.2rem,3.8vw,3.6rem)!important; }
+  h3 { font-size:clamp(1.4rem,1.9vw,1.75rem)!important; line-height:1.2; }
+  .section-lead { max-width:44rem; margin:1.25rem 0 0; font-size:var(--type-lead)!important; line-height:1.6; }
+  .print { background:#fffdf8; padding:clamp(.45rem,.75vw,.7rem); -webkit-mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; mask:url('/paper/deckle-tall.svg') 0 0/100% 100% no-repeat; }
+  .print.wide { -webkit-mask-image:url('/paper/deckle-wide.svg'); mask-image:url('/paper/deckle-wide.svg'); }
+  .print img,.missing { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .print.wide img { aspect-ratio:3/2; }
+  .missing { display:flex; align-items:center; justify-content:center; padding:1rem; background:#eaddc3; text-align:center; font-family:var(--font-body); }
+
+  .opening { position:relative; height:clamp(24rem,68svh,44rem); overflow:hidden; background:#18301f; }
+  .opening img { display:block; width:100%; height:100%; object-fit:cover; }
+  .opening::after { content:""; position:absolute; inset:0 0 auto; height:9rem; background:linear-gradient(180deg,rgba(7,18,11,.62),rgba(7,18,11,0)); }
+  .opening-empty { display:flex; align-items:center; justify-content:center; background:#eaddc3 url('/paper/peaks.webp') 50% 100%/max(100%,46rem) auto no-repeat; }
+  .opening-empty p { margin:0; }
+  main>section.opening-copy { padding-top:clamp(1rem,2vw,1.75rem); padding-bottom:0; }
+  .opening-copy .wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:1.25rem clamp(2rem,5vw,4.5rem); align-items:end; }
+  .opening-copy h1 { margin:.8rem 0 0; font-size:clamp(2.9rem,6.2vw,5.6rem)!important; line-height:1; }
+  .opening-subtitle { margin:0 0 1.35rem; font-size:var(--type-lead)!important; line-height:1.5; }
+  main>section.facts { padding-top:clamp(2.25rem,4vw,3.5rem); }
+  .facts dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem clamp(1.5rem,4vw,3.5rem); }
+  dl { margin:0; } dd { margin:0; }
+  dt { font-family:var(--font-body); font-size:.9rem; line-height:1.4; opacity:.78; }
+  .facts dd { margin-top:.3rem; font-family:var(--font-display); font-size:clamp(1.15rem,1.6vw,1.45rem); line-height:1.35; }
+
+  .heart,.days,.contribution,.trail { background-image:url('/paper/grain.png'); }
+  .heart { background-color:#18301f; color:#f4efe5; }
+  .heart .wrap { width:min(860px,100%); text-align:center; }
+  .heart h2 { font-size:clamp(2.5rem,5.2vw,4.8rem)!important; line-height:1.06; }
+  .heart p { max-width:40rem; margin:clamp(1.75rem,3vw,2.5rem) auto 0; font-size:var(--type-lead)!important; line-height:1.7; }
+
+  .for-you .wrap,.questions .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:1.5rem clamp(2rem,6vw,6rem); }
+  .for-you-lead { margin:0; font-family:var(--font-display)!important; font-size:clamp(1.25rem,1.7vw,1.55rem)!important; }
+  .for-you ul { margin:1.25rem 0 0; padding:0; list-style:none; }
+  .for-you li { padding:.9rem 0; border-top:1px solid rgba(24,48,31,.2); font-size:var(--type-lead)!important; }
+  .honest { margin:1.25rem 0 0; padding:1.25rem 1.4rem; background:#fffaf1; }
+
+  .days,.contribution { background-color:#eee7da; }
+  .days-note { max-width:44rem; margin:1.25rem 0 0; }
+  .day-bar { display:flex; gap:.35rem; margin:clamp(2rem,4vw,3rem) 0 0; padding:0; list-style:none; }
+  .day-bar li { display:flex; flex:1 1 0; min-width:0; }
+  .day-bar span { flex:1; min-width:0; min-height:2.6rem; display:flex; align-items:center; justify-content:center; font-family:var(--font-body); font-size:.95rem; color:#fffaf1; }
+  .is-village { --place:#28603f; } .is-mountain { --place:#a93720; }
+  .day-bar li { background:var(--place); }
+  .day-key { display:flex; gap:1.5rem; margin:.7rem 0 0; font-size:.9rem!important; }
+  .day-key span::before { content:""; display:inline-block; width:.7rem; height:.7rem; margin-right:.45rem; background:var(--place); }
+  .chapters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3rem clamp(1.75rem,3.5vw,3.25rem); margin-top:clamp(2rem,4vw,3rem); align-items:start; }
+  .chapter>p { margin:.6rem 0 1.25rem; }
+  .chapter .chapter-range { margin:0 0 .35rem; font-size:.95rem!important; font-weight:600; color:var(--place); }
+  details { border-top:1px solid rgba(24,48,31,.24); }
+  details:last-child { border-bottom:1px solid rgba(24,48,31,.24); }
+  main summary { position:relative; padding:.95rem 2rem .95rem 0; list-style:none; cursor:pointer; font-family:var(--font-body); line-height:1.4; }
+  main summary::-webkit-details-marker { display:none; }
+  main summary::after { content:"+"; position:absolute; right:.25rem; top:.7rem; font-size:1.4rem; line-height:1.3; }
+  main details[open] summary::after { content:"–"; }
+  main summary:focus-visible { outline:2px solid #007ba7; outline-offset:2px; }
+  .day-number { display:block; font-size:.88rem; opacity:.78; }
+  .chapter ul { margin:0 0 1.1rem; padding-left:1.1rem; }
+  .chapter li { margin:.25rem 0; }
+
+  .portraits,.home-photos,.trail-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem clamp(1.25rem,3vw,2.5rem); margin-top:clamp(2rem,4vw,3rem); }
+  .portraits h3 { margin-top:1.1rem; }
+  .portraits p { margin:.4rem 0 0; }
+  .portraits .role { font-size:.95rem!important; opacity:.78; }
+
+  .people { padding-bottom:clamp(1rem,2vw,2rem)!important; }
+  .home-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(2rem,5vw,4.5rem); margin-top:clamp(1.75rem,3vw,2.5rem); }
+  .home-copy p { margin:.85rem 0 0; }
+
+  .trail { background-color:#18301f; color:#f4efe5; }
+  .trail dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.75rem clamp(1.25rem,3vw,2.5rem); margin-top:clamp(2rem,4vw,3rem); }
+  .trail dd { margin-top:.35rem; font-family:var(--font-display); font-size:clamp(1.12rem,1.4vw,1.3rem); line-height:1.4; }
+  .trail-stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.75rem clamp(1.25rem,3vw,2.5rem); margin-top:clamp(2rem,4vw,3rem); }
+  .trail-stories>div { padding-top:1rem; border-top:1px solid rgba(244,239,229,.3); }
+  .trail-stories p { margin:.6rem 0 0; }
+  .trail-chart { position:relative; width:min(820px,100%); margin-top:clamp(2rem,4vw,3rem); background:#fff; }
+  .trail-chart img { display:block; width:100%; height:auto; }
+
+  .words figure { width:min(860px,100%); margin:0 auto; text-align:center; }
+  .words blockquote { margin:0; font-size:clamp(1.55rem,2.7vw,2.5rem)!important; line-height:1.35; }
+  .words figcaption { margin-top:1.4rem; font-family:var(--font-body); }
+
+  .contribution-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(2rem,6vw,6rem); margin-top:clamp(1.75rem,3vw,2.5rem); }
+  .price { margin:0; } .price+.price { margin-top:1.5rem; }
+  .amount { display:inline-block; margin-right:1.1rem; font-family:var(--font-display); font-size:clamp(1.7rem,2.7vw,2.5rem); line-height:1.2; }
+  .amount.second { margin-right:0; font-size:clamp(1.15rem,1.6vw,1.45rem); }
+  .per { display:block; }
+  .contribution dl { display:grid; gap:1.25rem; align-content:start; }
+  .contribution dt { font-weight:600; opacity:1; }
+  .contribution-intro { margin:clamp(1.75rem,3vw,2.5rem) 0 0; font-family:var(--font-display)!important; font-size:clamp(1.2rem,1.6vw,1.45rem)!important; }
+  .tabs { margin-top:1.5rem; }
+  .tab-list { display:flex; gap:.4rem; }
+  .tab-list button { flex:1 1 0; min-height:3rem; padding:.8rem 1rem; border:0; background:rgba(24,48,31,.1); color:#18301f; font-family:var(--font-body); font-size:1rem; line-height:1.25; cursor:pointer; transition:background-color 180ms ease; }
+  .tab-list button:hover { background:rgba(24,48,31,.17); }
+  .tab-list button[aria-selected="true"] { background:#fffaf1; font-weight:600; box-shadow:inset 0 3px 0 #c2452d; }
+  .tab-list button:focus-visible,.tab-panel:focus-visible { outline:2px solid #007ba7; outline-offset:2px; position:relative; z-index:1; }
+  .tab-panel { min-height:19rem; padding:clamp(1.5rem,3vw,2.5rem); background:#fffaf1; }
+  .tab-panel ul { margin:0; padding:0 0 0 1.1rem; columns:2; column-gap:clamp(2rem,5vw,4rem); }
+  .tab-panel li { margin:0 0 1rem; break-inside:avoid; }
+
+  .questions a { color:inherit; text-underline-offset:.25em; }
+  .questions summary { font-family:var(--font-display); font-size:clamp(1.15rem,1.5vw,1.35rem); }
+  .questions details p { margin:0 0 1.1rem; }
+
+  .closing { overflow:hidden; text-align:center; background:url('/paper/grain.png'),linear-gradient(180deg,#f4efe5 0%,#f8ecd2 30%,#f6dfb8 55%,#f1c39b 80%,#e9ad92 100%)!important; padding-bottom:max(17.5rem,37vw)!important; }
+  .closing h2 { font-size:clamp(2.7rem,5.6vw,5rem)!important; }
+  .closing p { margin:.9rem 0 1.75rem; font-size:var(--type-lead)!important; }
+  .closing .wrap { position:relative; z-index:3; }
+  .closing-peaks { position:absolute; z-index:2; left:50%; bottom:min(-2vw,-.5rem); width:max(100%,46rem); max-width:none; height:auto; transform:translateX(-50%); }
+  .closing-sun { position:absolute; z-index:1; left:33.5%; bottom:max(10rem,22.5vw); width:max(6.5rem,12vw); height:auto; }
+  /* The closing already ends in a torn green edge */
+  :global(.journey-page .site-footer) { padding-top:1.5rem; }
+  :global(.journey-page .site-footer::before) { display:none; }
+
+  @media (max-width:760px) {
+    .site-header { padding:1.25rem; }
+    main>section { padding-left:1.25rem; padding-right:1.25rem; }
+    .opening { height:52svh; }
+    .facts dl,.trail dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 1.25rem; }
+    .opening-copy .wrap,.for-you .wrap,.questions .wrap,.chapters,.home-copy,.contribution-grid,.trail-stories { grid-template-columns:1fr; }
+    .chapters { gap:2.5rem; }
+    .portraits { grid-template-columns:1fr; gap:2.25rem; } .portraits article { display:grid; grid-template-columns:8rem 1fr; column-gap:1.1rem; align-content:start; } .portraits .portrait { grid-row:1/span 4; align-self:start; } .portraits h3 { margin-top:0; }
+    .home-photos,.trail-photos { gap:.6rem; }
+    .day-bar { gap:.2rem; } .day-bar span { font-size:.82rem; min-height:2.2rem; }
+    .tab-list { gap:.2rem; } .tab-list button { padding:.7rem .35rem; font-size:.92rem; }
+    .tab-panel ul { columns:1; } .tab-panel { min-height:0; }
+    .closing-sun { left:calc(50% - 7.65rem); }
+  }
+  @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; } }
+</style>
